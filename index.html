@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Campos Twin Consulting — Mejora Continua, Six Sigma & Gemelos Digitales</title>
+<title>Campos Twin Consulting — OPEX / Lean Six Sigma Black Belt · Master Black Belt en proceso</title>
 <meta name="description" content="Consultoría independiente en Mejora Continua, Six Sigma y gemelos digitales de proceso para manufactura. Black Belt (Master Black Belt en proceso).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -484,6 +484,10 @@
   .foot-link span{color:#9aa1ab;font-size:10.5px;text-transform:uppercase;letter-spacing:.13em}
   .foot-bottom{margin-top:68px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8d939c;position:relative;z-index:1}
 
+  .wa{position:fixed;right:20px;bottom:20px;z-index:90;display:flex;align-items:center;gap:10px;background:#25d366;color:#06240f;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:12px 18px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:.2s}
+  .wa:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(37,211,102,.4)}
+  .wa svg{width:20px;height:20px;fill:currentColor}
+  @media(max-width:520px){.wa span{display:none}.wa{padding:14px}}
   .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
   .rv.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){
@@ -496,6 +500,7 @@
 </head>
 <body>
 <div id="progress"></div>
+<a class="wa" href="https://wa.me/528443819866" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg><span>WhatsApp</span></a>
 
 <nav>
   <div class="wrap nav-inner">
@@ -534,7 +539,8 @@
   <div class="wrap hero-grid">
     <div>
       <div class="badges">
-        <span class="badge"><i></i><span data-en="Six Sigma Black Belt">Six Sigma Black Belt</span></span>
+        <span class="badge"><i></i><span>OPEX Six Sigma Black Belt</span></span>
+        <span class="badge"><i></i><span>Lean Six Sigma Black Belt</span></span>
         <span class="badge live"><i></i><span data-en="Master Black Belt · in progress">Master Black Belt · en proceso</span></span>
       </div>
       <div class="eyebrow" data-en="Independent consultant · Manufacturing">Consultor independiente · Manufactura</div>
@@ -1036,7 +1042,7 @@
     <div class="about-grid">
       <div class="about-facts rv">
         <div class="fact"><small data-en="Name">Nombre</small><b>Genet A. Campos Martínez</b></div>
-        <div class="fact"><small data-en="Certification">Certificación</small><b>Six Sigma Black Belt</b></div>
+        <div class="fact"><small data-en="Certification">Certificación</small><b>OPEX Six Sigma BB · Lean Six Sigma BB</b></div>
         <div class="fact"><small data-en="In progress">En proceso</small><b>Master Black Belt</b></div>
         <div class="fact"><small data-en="New line">Nueva línea</small><b data-en="Process digital twins">Gemelos digitales de proceso</b></div>
         <div class="fact"><small data-en="Based in">Base</small><b>Saltillo / Ramos Arizpe, Coah.</b></div>
@@ -1065,6 +1071,7 @@
         <p style="color:#b7bcc4;max-width:470px;margin-top:8px" data-en="Free first diagnostic conversation: we review your problem, the quality of your data and whether it makes sense to start with a Six Sigma project, a workshop or a digital twin pilot. No commitment.">Primera conversación de diagnóstico sin costo: revisamos tu problema, la calidad de tus datos y si tiene sentido empezar con un proyecto Six Sigma, un taller o un piloto de gemelo digital. Sin compromiso.</p>
       </div>
       <div class="foot-links">
+        <a class="foot-link" href="https://wa.me/528443819866" target="_blank" rel="noopener">+52 844 381 9866<span>WhatsApp ↗</span></a>
         <a class="foot-link" href="mailto:genetcamps@gmail.com">genetcamps@gmail.com<span>Email</span></a>
         <a class="foot-link" href="https://www.linkedin.com/in/genet-campos-11a57727b" target="_blank" rel="noopener">linkedin.com/in/genet-campos<span>LinkedIn ↗</span></a>
       </div>
@@ -1090,7 +1097,7 @@ function setLang(l){
     if(!el.hasAttribute('data-es')) el.setAttribute('data-es',el.innerHTML);
     el.innerHTML = l==='en' ? el.getAttribute('data-en') : el.getAttribute('data-es');
   });
-  document.title = l==='en' ? 'Campos Twin Consulting — Continuous Improvement, Six Sigma & Digital Twins' : 'Campos Twin Consulting — Mejora Continua, Six Sigma & Gemelos Digitales';
+  document.title = l==='en' ? 'Campos Twin Consulting — OPEX / Lean Six Sigma Black Belt · Master Black Belt in progress' : 'Campos Twin Consulting — OPEX / Lean Six Sigma Black Belt · Master Black Belt en proceso';
   document.getElementById('bES').classList.toggle('on',l==='es');
   document.getElementById('bEN').classList.toggle('on',l==='en');
   try{localStorage.setItem('lang',l)}catch(e){}
