@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campos Twin Consulting — Mejora Continua, Six Sigma & Gemelos Digitales</title>
+<meta name="description" content="Consultoría independiente en Mejora Continua, Six Sigma y gemelos digitales de proceso para manufactura. Black Belt (Master Black Belt en proceso).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0b0e; --ink-2:#12141a; --ink-3:#1a1d25; --ink-soft:#3a3d43; --steel:#5b6470; --mute:#8d939c;
+    --paper:#f5f6f5; --card:#fff; --line:#dadddd; --grid:rgba(16,17,20,.045);
+    --red:#e8192c; --red-dim:#b81222; --red-glow:rgba(232,25,44,.18);
+    --cyan:#2fd4e6; --cyan-dim:#0e8fa0; --cyan-glow:rgba(47,212,230,.18);
+    --amber:#f5c451; --ok:#3ddc97;
+    --mono:'IBM Plex Mono',monospace; --disp:'Space Grotesk',sans-serif; --body:'Inter',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--body);color:var(--ink);background:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:28px 28px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--red);color:#fff}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--cyan));z-index:100}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(245,246,245,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:18px}
+  .wordmark{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .sigma{width:38px;height:38px;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:20px;background:var(--ink);color:#fff;position:relative}
+  .sigma::after{content:"";position:absolute;inset:-4px;border:1px solid var(--cyan-dim);opacity:.7}
+  .sigma span{color:var(--cyan)}
+  .wm-text{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:.1em;line-height:1.15}
+  .wm-text i{font-style:normal;color:var(--red)}
+  .wm-text small{display:block;font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.14em;color:var(--steel);text-transform:uppercase}
+  .nav-links{display:flex;gap:22px;list-style:none}
+  .nav-links a{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);padding:4px 0;border-bottom:2px solid transparent;transition:.2s;white-space:nowrap}
+  .nav-links a:hover{color:var(--red);border-color:var(--red)}
+  .nav-links a.tw{color:var(--cyan-dim)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .lang{display:inline-flex;border:1.5px solid var(--ink)}
+  .lang button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;border:0;background:transparent;padding:7px 11px;cursor:pointer;color:var(--ink)}
+  .lang button.on{background:var(--ink);color:#fff}
+  .nav-cta{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;background:var(--red);color:#fff;padding:10px 20px;text-decoration:none;transition:.2s}
+  .nav-cta:hover{background:var(--red-dim);box-shadow:0 6px 18px var(--red-glow)}
+  @media(max-width:1180px){.nav-links{display:none}}
+  @media(max-width:520px){.nav-cta{display:none}}
+
+  /* TICKER */
+  .ticker{background:var(--ink);color:#c9ccd2;overflow:hidden}
+  .ticker-track{display:flex;white-space:nowrap;animation:tick 45s linear infinite;width:max-content}
+  .ticker span{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;padding:9px 26px;border-right:1px solid rgba(255,255,255,.12)}
+  .ticker b{color:var(--red);font-weight:500}
+  .ticker .c{color:var(--cyan)}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* COMMON */
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-bottom:18px}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--red)}
+  h2{font-family:var(--disp);font-weight:600;font-size:clamp(30px,4.2vw,46px);line-height:1.08;letter-spacing:-.015em;margin-bottom:14px}
+  .sec{padding:100px 0}
+  .sec-sub{color:var(--steel);max-width:680px;font-size:16.5px}
+  .btn{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:15px 28px;text-decoration:none;display:inline-block;transition:.2s;border:0;cursor:pointer}
+  .btn-primary{background:var(--red);color:#fff}
+  .btn-primary:hover{background:var(--red-dim);box-shadow:0 10px 26px var(--red-glow);transform:translateY(-2px)}
+  .btn-ghost{border:1.5px solid currentColor;background:transparent}
+  .btn-ghost:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
+  .chip{font-family:var(--mono);font-size:12px;padding:6px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);transition:.2s}
+  .chip:hover{border-color:var(--ink);color:var(--ink)}
+  .chip.hot{border-color:var(--red);color:var(--red-dim)}
+  .chip.tw{border-color:var(--cyan-dim);color:var(--cyan-dim)}
+  .dark-sec{background:var(--ink);color:#f0f0ee;position:relative;overflow:hidden;
+    background-image:linear-gradient(rgba(47,212,230,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(47,212,230,.045) 1px,transparent 1px);background-size:32px 32px}
+  .dark-sec .eyebrow{color:var(--cyan)}.dark-sec .eyebrow::before{background:var(--cyan)}
+  .dark-sec h2{color:#fff}.dark-sec h2 em{font-style:normal;color:var(--cyan)}
+  .dark-sec .sec-sub{color:#b7bcc4}
+
+  /* HERO */
+  .hero{background:var(--ink);color:#f0f0ee;position:relative;overflow:hidden;padding:88px 0 100px;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px}
+  .hero::before{content:"";position:absolute;width:680px;height:680px;right:-160px;top:-200px;background:radial-gradient(circle,var(--cyan-glow),transparent 65%);pointer-events:none}
+  .hero::after{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-260px;background:radial-gradient(circle,var(--red-glow),transparent 65%);pointer-events:none}
+  #net{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative;z-index:1}
+  @media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:48px}}
+  .hero .eyebrow{color:#aeb4bd}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border:1px solid rgba(255,255,255,.25);color:#d7dae0;display:inline-flex;align-items:center;gap:8px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
+  .badge.live{border-color:var(--cyan);color:var(--cyan)}
+  .badge.live i{background:var(--cyan);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(47,212,230,.6)}60%{box-shadow:0 0 0 7px rgba(47,212,230,0)}}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(36px,5.4vw,62px);line-height:1.04;letter-spacing:-.025em;margin-bottom:24px;color:#fff}
+  h1 em{font-style:normal;color:var(--red)}
+  h1 .tw{color:var(--cyan)}
+  .hero p.lead{font-size:18px;color:#c3c7cd;max-width:560px;margin-bottom:34px}
+  .hero p.lead strong{color:#fff;font-weight:600}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .btn-ghost{color:#fff}
+  .twin-card{border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));padding:22px 22px 14px;box-shadow:0 30px 80px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+  .twin-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px;margin-bottom:6px}
+  .twin-head b{color:#fff}
+  .twin-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--mute);border-top:1px solid rgba(255,255,255,.12);padding-top:8px;margin-top:4px}
+  .twin-foot .c{color:var(--cyan)}
+  #twin text{font-family:var(--mono)}
+  .flow{stroke-dasharray:5 6;animation:flow 1.4s linear infinite}
+  .flow.rev{animation-direction:reverse}
+  @keyframes flow{to{stroke-dashoffset:-22}}
+  .blink{animation:blink 2.4s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+  .scan{animation:scan 5s ease-in-out infinite}
+  @keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(46px)}}
+
+  /* STRIP */
+  .strip{background:var(--card);border-bottom:1px solid var(--line)}
+  .strip-inner{display:grid;grid-template-columns:repeat(4,1fr)}
+  .strip-item{padding:30px 22px;border-left:1px solid var(--line);position:relative}
+  .strip-item:first-child{border-left:none}
+  .strip-item::before{content:"";position:absolute;top:0;left:0;width:0;height:2px;background:var(--red);transition:width .5s}
+  .strip-item:hover::before{width:100%}
+  .strip-item b{display:block;font-family:var(--disp);font-weight:700;font-size:30px;letter-spacing:-.01em}
+  .strip-item b span{color:var(--red)}
+  .strip-item small{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+  @media(max-width:760px){.strip-inner{grid-template-columns:repeat(2,1fr)}.strip-item:nth-child(3){border-left:none}.strip-item{border-top:1px solid var(--line)}.strip-item:nth-child(-n+2){border-top:none}}
+
+  .oems{border-bottom:1px solid var(--line);padding:36px 0}
+  .oems-label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--steel);text-align:center;margin-bottom:20px}
+  .oems-row{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 44px}
+  .oem{font-family:var(--disp);font-weight:700;font-size:clamp(16px,2.2vw,22px);letter-spacing:.06em;color:#9aa1ab;text-transform:uppercase;transition:color .25s;cursor:default}
+  .oem:hover{color:var(--red)}
+
+  /* SERVICES */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+  @media(max-width:920px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.svc-grid{grid-template-columns:1fr}}
+  .svc{background:var(--card);border:1px solid var(--line);padding:28px 26px;position:relative;transition:.25s;overflow:hidden}
+  .svc::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .svc:hover{border-color:var(--ink);transform:translateY(-4px);box-shadow:0 18px 40px rgba(16,17,20,.08)}
+  .svc:hover::after{transform:scaleX(1)}
+  .svc::before{content:attr(data-code);position:absolute;top:18px;right:20px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--steel)}
+  .svc h3{font-family:var(--disp);font-weight:600;font-size:18.5px;margin:14px 0 8px}
+  .svc p{font-size:14.5px;color:var(--ink-soft)}
+  .svc .tick{width:32px;height:3px;background:var(--red)}
+  .svc.new{border-color:var(--cyan-dim);background:linear-gradient(180deg,#f2fcfd,#fff)}
+  .svc.new .tick,.svc.new::after{background:var(--cyan-dim)}
+  .svc.new::before{color:var(--cyan-dim)}
+  .svc .new-tag{position:absolute;bottom:16px;right:18px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-dim)}
+
+  /* GEMELOS */
+  .sec-twin::before{content:"";position:absolute;width:700px;height:700px;left:50%;top:-340px;transform:translateX(-50%);background:radial-gradient(circle,var(--cyan-glow),transparent 62%);pointer-events:none}
+  .sec-twin .wrap{position:relative}
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);margin-top:50px;border:1px solid rgba(255,255,255,.16)}
+  @media(max-width:860px){.levels{grid-template-columns:1fr}}
+  .level{padding:30px 26px;border-left:1px solid rgba(255,255,255,.14);transition:.25s;background:rgba(255,255,255,.02)}
+  .level:first-child{border-left:none}
+  @media(max-width:860px){.level{border-left:none;border-top:1px solid rgba(255,255,255,.14)}.level:first-child{border-top:none}}
+  .level:hover{background:rgba(47,212,230,.07)}
+  .lv-n{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+  .level h3{font-family:var(--disp);font-weight:600;font-size:22px;margin:10px 0;color:#fff}
+  .level p{font-size:14.5px;color:#c3c7cd}
+  .level ul{list-style:none;margin-top:14px}
+  .level li{font-size:13.5px;color:#c3c7cd;padding:8px 0 8px 22px;border-top:1px dashed rgba(255,255,255,.16);position:relative}
+  .level li::before{content:"→";position:absolute;left:0;color:var(--cyan);font-family:var(--mono);font-size:12px}
+  .lv-bar{display:flex;gap:4px;margin-top:20px}
+  .lv-bar i{flex:1;height:4px;background:rgba(255,255,255,.14)}
+  .lv-bar i.on{background:var(--cyan)}
+  .twin-why{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:70px;align-items:center}
+  @media(max-width:860px){.twin-why{grid-template-columns:1fr;gap:34px}}
+  .twin-why h3{font-family:var(--disp);font-weight:600;font-size:28px;line-height:1.15;margin-bottom:14px;color:#fff}
+  .twin-why p{color:#c3c7cd;font-size:15.5px;margin-bottom:14px}
+  .twin-why p strong{color:#fff}
+  .loop{border:1px solid rgba(47,212,230,.4);background:rgba(47,212,230,.05);padding:26px}
+  .loop-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.16);font-size:14px;color:#d7dae0}
+  .loop-row:last-child{border-bottom:none}
+  .loop-row b{font-family:var(--disp);font-size:22px;color:var(--cyan);width:34px;flex:none}
+  .loop-row span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:block}
+  .twin-use{display:flex;flex-wrap:wrap;gap:8px;margin-top:50px}
+  .twin-use .ct{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c9ccd2;border:1px solid rgba(255,255,255,.22);padding:6px 12px}
+  .twin-note{margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute);border-left:2px solid var(--cyan);padding-left:14px;max-width:720px}
+
+  /* DEMO WINDOW */
+  .win{margin-top:48px;border:1px solid rgba(255,255,255,.2);background:var(--ink-2);box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(47,212,230,.08),0 0 80px rgba(47,212,230,.08)}
+  .win-bar{display:flex;align-items:center;gap:14px;padding:11px 16px;background:var(--ink-3);border-bottom:1px solid rgba(255,255,255,.12)}
+  .win-dots{display:flex;gap:7px}
+  .win-dots i{width:10px;height:10px;border-radius:50%;background:#3a3f4a}
+  .win-dots i:nth-child(1){background:#e8192c}.win-dots i:nth-child(2){background:#f5c451}.win-dots i:nth-child(3){background:#3ddc97}
+  .win-url{flex:1;font-family:var(--mono);font-size:11px;color:var(--mute);background:rgba(0,0,0,.35);padding:5px 12px;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .win-live{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ok);display:inline-flex;align-items:center;gap:7px;text-transform:uppercase}
+  .win-live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse2 1.6s infinite}
+  @keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(61,220,151,.6)}60%{box-shadow:0 0 0 7px rgba(61,220,151,0)}}
+  .dash{display:grid;grid-template-columns:260px 1fr;min-height:560px}
+  @media(max-width:980px){.dash{grid-template-columns:1fr}}
+  .ctrl{padding:22px 20px;border-right:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.2)}
+  @media(max-width:980px){.ctrl{border-right:none;border-bottom:1px solid rgba(255,255,255,.1)}}
+  .ctrl h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+  .presets{display:flex;flex-direction:column;gap:7px;margin-bottom:22px}
+  .presets button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-align:left;color:#d7dae0;background:transparent;border:1px solid rgba(255,255,255,.2);padding:9px 11px;cursor:pointer;transition:.2s}
+  .presets button:hover{border-color:var(--cyan);color:#fff}
+  .presets button.on{border-color:var(--cyan);background:rgba(47,212,230,.12);color:#fff}
+  .sl{margin-bottom:18px}
+  .sl label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#c3c7cd;margin-bottom:6px}
+  .sl label b{color:var(--cyan);font-weight:500}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:rgba(255,255,255,.18);outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--cyan);border:2px solid var(--ink);box-shadow:0 0 0 1px var(--cyan),0 0 12px var(--cyan)}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--cyan);border:2px solid var(--ink);border-radius:0}
+  .disc{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--mute);line-height:1.5;margin-top:16px;border-top:1px dashed rgba(255,255,255,.15);padding-top:12px}
+  .panel{padding:20px 22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);padding:12px 14px}
+  .kpi small{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:block}
+  .kpi b{font-family:var(--disp);font-size:28px;font-weight:600;color:#fff;letter-spacing:-.01em;display:block;line-height:1.2}
+  .kpi em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--mute)}
+  .kpi em.good{color:var(--ok)}.kpi em.bad{color:var(--red)}
+  .box{border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25);position:relative;min-width:0}
+  .box-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 13px;border-bottom:1px solid rgba(255,255,255,.1);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .box-h b{color:#d7dae0;font-weight:500}
+  .alarm{color:var(--red);opacity:0;transition:opacity .2s;font-weight:600}
+  .alarm.on{opacity:1;animation:blink 1s infinite}
+  .stat-ok{color:var(--ok)}
+  canvas{display:block;width:100%}
+  .two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+  .cmp{padding:12px 14px}
+  .cmp-row{display:grid;grid-template-columns:96px 1fr 68px;gap:10px;align-items:center;font-family:var(--mono);font-size:10.5px;color:#c3c7cd;padding:5px 0}
+  .bar{height:7px;background:rgba(255,255,255,.1);position:relative}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--mute);transition:width .3s}
+  .bar i.s{background:var(--cyan);top:auto;height:100%}
+  .bars2{display:flex;flex-direction:column;gap:3px}
+  .bars2 .bar{height:5px}
+  .legend-mini{display:flex;gap:14px;font-family:var(--mono);font-size:10px;color:var(--mute);padding:4px 14px 12px}
+  .legend-mini span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--mute)}
+  .legend-mini span.s::before{background:var(--cyan)}
+
+
+  /* RED (network twin) */
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tabs button,.layers button{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#c3c7cd;background:transparent;border:1px solid rgba(255,255,255,.2);padding:7px 12px;cursor:pointer;transition:.2s}
+  .tabs button:hover,.layers button:hover{border-color:var(--cyan);color:#fff}
+  .tabs button.on,.layers button.on{border-color:var(--cyan);background:rgba(47,212,230,.14);color:#fff}
+  .layers{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .layers small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase;margin-right:4px}
+  .red-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.2)}
+  .red-body{display:grid;grid-template-columns:1fr 280px;min-height:380px}
+  @media(max-width:900px){.red-body{grid-template-columns:1fr}}
+  .red-map{position:relative;background:radial-gradient(ellipse at 40% 40%,rgba(47,212,230,.07),transparent 65%),#0b0d11;min-width:0}
+  .red-map svg{display:block;width:100%;height:auto}
+  .red-map text{font-family:IBM Plex Mono,monospace}
+  .red-side{border-left:1px solid rgba(255,255,255,.1);padding:18px;background:rgba(0,0,0,.2);font-size:13px;color:#c3c7cd}
+  @media(max-width:900px){.red-side{border-left:none;border-top:1px solid rgba(255,255,255,.1)}}
+  .red-side h4{font-family:var(--disp);font-size:20px;color:#fff;margin-bottom:2px}
+  .red-side .sub{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px;display:block}
+  .sqdcp{display:flex;gap:5px;margin:10px 0 14px}
+  .sqdcp i{font-style:normal;flex:1;text-align:center;font-family:var(--mono);font-size:11px;font-weight:600;padding:6px 0;color:#0a0b0e}
+  .rs-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;padding:7px 0;border-top:1px dashed rgba(255,255,255,.14)}
+  .rs-row b{color:#fff;font-weight:500}
+  .act{margin-top:12px;font-family:var(--mono);font-size:10.5px;color:#aeb4bd;line-height:1.5}
+  .act div{border-left:2px solid var(--amber);padding:3px 0 3px 9px;margin-top:6px}
+  .red-note{font-family:var(--mono);font-size:10.5px;color:var(--mute);padding:10px 18px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .tip{position:absolute;pointer-events:none;background:rgba(10,11,14,.95);border:1px solid var(--cyan);padding:6px 9px;font-family:var(--mono);font-size:10.5px;color:#fff;display:none;z-index:3;white-space:nowrap}
+  .vsm{display:flex;gap:0;padding:14px 18px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.25)}
+  .vb{flex:1;min-width:104px;border:1px solid rgba(47,212,230,.5);padding:7px 9px;position:relative;margin-right:20px;background:rgba(47,212,230,.05)}
+  .vb:last-child{margin-right:0}
+  .vb::after{content:"▶";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--cyan);font-size:10px}
+  .vb:last-child::after{display:none}
+  .vb b{font-family:var(--mono);font-size:10.5px;color:#fff;display:block;letter-spacing:.06em}
+  .vb span{font-family:var(--mono);font-size:10px;color:var(--mute);display:block}
+  .vb.bn{border-color:var(--red);background:rgba(232,25,44,.08)}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  @media(max-width:760px){.shots{grid-template-columns:1fr}}
+  .shot{border:1px dashed rgba(47,212,230,.5);padding:22px;font-family:var(--mono);font-size:11px;color:var(--mute);text-align:center;background:rgba(47,212,230,.03);min-height:120px;display:flex;align-items:center;justify-content:center;line-height:1.6}
+  .shot img{max-width:100%;display:block}
+
+
+  .gal-head{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:56px 0 16px}
+  .gal{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .gf{margin:0;border:1px solid rgba(255,255,255,.16);background:var(--ink-2);transition:.25s}
+  .gf:hover{border-color:var(--cyan);box-shadow:0 0 40px rgba(47,212,230,.12)}
+  .gf.wide{grid-column:1/-1}
+  .gb{display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in;overflow:hidden}
+  .gb img{width:100%;display:block;transition:transform .5s}
+  .gf:hover .gb img{transform:scale(1.03)}
+  .gf figcaption{padding:14px 18px 18px}
+  .gf figcaption b{font-family:var(--disp);font-weight:600;font-size:17px;color:#fff;display:block;margin-bottom:4px}
+  .gf figcaption span{font-size:13.5px;color:#aeb4bd}
+  @media(max-width:760px){.gal{grid-template-columns:1fr}}
+  .red-cens{margin-top:14px;font-family:var(--mono);font-size:10.5px;color:var(--mute)}
+  .lb{position:fixed;inset:0;background:rgba(5,6,8,.92);display:none;align-items:center;justify-content:center;z-index:200;cursor:zoom-out;padding:24px}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:100%;box-shadow:0 0 80px rgba(47,212,230,.2)}
+
+  /* ARQUITECTURA */
+  .arch{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:48px;position:relative}
+  @media(max-width:960px){.arch{grid-template-columns:1fr 1fr;gap:14px}}
+  @media(max-width:560px){.arch{grid-template-columns:1fr}}
+  .an{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);padding:22px 16px;position:relative;margin-right:22px;transition:.25s}
+  .an:last-child{margin-right:0}
+  .an:hover{border-color:var(--cyan);background:rgba(47,212,230,.08);transform:translateY(-3px)}
+  @media(max-width:960px){.an{margin-right:0}}
+  .an::after{content:"";position:absolute;right:-23px;top:50%;width:22px;height:2px;background:repeating-linear-gradient(90deg,var(--cyan) 0 4px,transparent 4px 8px);animation:dashmove 1s linear infinite}
+  .an:last-child::after{display:none}
+  @media(max-width:960px){.an::after{display:none}}
+  @keyframes dashmove{to{background-position:16px 0}}
+  .an small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+  .an h4{font-family:var(--disp);font-weight:600;font-size:16.5px;color:#fff;margin:6px 0}
+  .an p{font-size:12.5px;color:#aeb4bd;line-height:1.5}
+  .road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+  @media(max-width:900px){.road{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.road{grid-template-columns:1fr}}
+  .rd{border-top:3px solid var(--cyan);background:rgba(255,255,255,.04);padding:18px 18px 22px}
+  .rd small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+  .rd h4{font-family:var(--disp);font-weight:600;font-size:18px;color:#fff;margin:6px 0 8px}
+  .rd p{font-size:13.5px;color:#b7bcc4}
+  .roi{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;border:1px solid rgba(255,255,255,.16);padding:30px;background:rgba(255,255,255,.03)}
+  @media(max-width:860px){.roi{grid-template-columns:1fr}}
+  .roi h3{font-family:var(--disp);font-size:24px;color:#fff;margin-bottom:8px}
+  .roi p{font-size:14.5px;color:#b7bcc4}
+  .roi-out{border:1px solid var(--cyan);padding:20px;text-align:center;background:rgba(47,212,230,.06)}
+  .roi-out small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:block}
+  .roi-out b{font-family:var(--disp);font-size:42px;color:var(--cyan);display:block;line-height:1.1;margin:4px 0}
+  .roi input[type=number]{width:100%;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.25);color:#fff;font-family:var(--mono);font-size:14px;padding:9px 11px;margin-top:5px}
+
+  /* CASES */
+  .sec-cases{background:var(--ink);color:#f0f0ee;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px}
+  .sec-cases .eyebrow{color:#9aa1ab}
+  .sec-cases .sec-sub{color:#b7bcc4}
+  .sec-cases h2{color:#fff}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px}
+  .legend span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#9aa1ab;display:inline-flex;align-items:center;gap:8px}
+  .legend i{width:10px;height:10px;display:inline-block}
+  .l-des{background:var(--red)}.l-pro{background:#fff}.l-med{background:#6b7580}
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+  @media(max-width:840px){.case-grid{grid-template-columns:1fr}}
+  .case{border:1px solid rgba(255,255,255,.15);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));display:flex;flex-direction:column;transition:.25s}
+  .case:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .case-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.12);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  .case-bar .exp{color:#8d939c}
+  .stamp{padding:4px 10px;border:1px solid;font-weight:500;white-space:nowrap}
+  .stamp-des{color:var(--red);border-color:var(--red);background:rgba(232,25,44,.08)}
+  .stamp-pro{color:#fff;border-color:rgba(255,255,255,.5)}
+  .stamp-med{color:#9aa1ab;border-color:#6b7580}
+  .stamp-str{color:var(--amber);border-color:rgba(245,196,81,.55);background:rgba(245,196,81,.06)}
+  .case-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .case-org{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:flex;flex-wrap:wrap;gap:6px}
+  .case-org em{font-style:normal;color:#8d939c}
+  .case h3{font-family:var(--disp);font-weight:600;font-size:21px;line-height:1.22;color:#fff}
+  .case p{font-size:14.5px;color:#c3c7cd}
+  .case p strong{color:#fff}
+  .case-tools{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:7px}
+  .ct{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#c9ccd2;border:1px solid rgba(255,255,255,.2);padding:4px 9px}
+  .ct.hi{color:#fff;border-color:var(--red);background:rgba(232,25,44,.14)}
+  .case.featured{grid-column:1/-1;flex-direction:row}
+  @media(max-width:840px){.case.featured{flex-direction:column}}
+  .case.featured .case-side{min-width:230px;border-right:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px;gap:20px}
+  @media(max-width:840px){.case.featured .case-side{border-right:none;border-bottom:1px solid rgba(255,255,255,.12)}}
+  .kappa{font-family:var(--disp);font-weight:700;font-size:52px;line-height:1;color:#fff}
+  .kappa i{font-style:normal;color:var(--red)}
+  .kappa-sub{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8d939c;margin-top:8px}
+
+  /* ACADEMIA */
+  .acad-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  @media(max-width:900px){.acad-grid{grid-template-columns:1fr;gap:36px}}
+  .acad-list{list-style:none;margin-top:22px}
+  .acad-list li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink-soft)}
+  .acad-list li b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--red);width:48px;flex:none;padding-top:3px}
+  .acad-list li strong{color:var(--ink)}
+  .agenda{background:var(--card);border:1.5px solid var(--ink);box-shadow:10px 10px 0 var(--red);padding:26px 28px}
+  .agenda-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+  .agenda h3{font-family:var(--disp);font-weight:700;font-size:24px;line-height:1.15;margin-bottom:16px}
+  .ag-row{display:grid;grid-template-columns:54px 1fr;gap:12px;padding:10px 0;border-top:1px dashed var(--line);font-size:13.5px}
+  .ag-row b{font-family:var(--mono);font-size:11.5px;color:var(--steel);font-weight:500}
+  .ag-row span{color:var(--ink-soft)}
+  .ag-row.hl b{color:var(--red)}.ag-row.hl span{color:var(--ink);font-weight:600}
+
+  /* MBB */
+  .path{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .track{display:grid;grid-template-columns:repeat(4,1fr);margin-top:50px;position:relative}
+  @media(max-width:860px){.track{grid-template-columns:1fr;gap:26px}}
+  .track::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line)}
+  .track::after{content:"";position:absolute;left:0;top:15px;height:2px;width:66%;background:linear-gradient(90deg,var(--ink),var(--red))}
+  @media(max-width:860px){.track::before,.track::after{display:none}}
+  .node{position:relative;padding-right:18px}
+  .dot{width:32px;height:32px;border:2px solid var(--ink);background:var(--card);display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:600;position:relative;z-index:1;margin-bottom:16px}
+  .node.done .dot{background:var(--ink);color:#fff}
+  .node.now .dot{background:var(--red);border-color:var(--red);color:#fff;animation:ring 2.2s infinite}
+  @keyframes ring{0%,100%{box-shadow:0 0 0 4px var(--red-glow)}50%{box-shadow:0 0 0 10px rgba(232,25,44,.05)}}
+  .node.next .dot{border-style:dashed;color:var(--steel)}
+  .node small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+  .node h4{font-family:var(--disp);font-weight:600;font-size:19px;margin:4px 0 6px}
+  .node p{font-size:13.5px;color:var(--ink-soft)}
+  .node .st{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border:1px solid var(--line);color:var(--steel)}
+  .node.now .st{border-color:var(--red);color:var(--red-dim)}
+  .node.done .st{border-color:var(--ink);color:var(--ink)}
+  .mbb-box{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.mbb-box{grid-template-columns:1fr}}
+  .mbb{border-left:3px solid var(--red);background:var(--paper);padding:20px 22px}
+  .mbb b{font-family:var(--disp);font-size:17px;display:block;margin-bottom:4px}
+  .mbb p{font-size:14px;color:var(--ink-soft)}
+
+  /* MODALIDADES */
+  .mod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+  @media(max-width:1080px){.mod-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.mod-grid{grid-template-columns:1fr}}
+  .mod{background:var(--card);border:1.5px solid var(--line);padding:30px 24px;position:relative;transition:.25s;display:flex;flex-direction:column;gap:12px}
+  .mod:hover{border-color:var(--ink);transform:translateY(-4px);box-shadow:0 18px 40px rgba(16,17,20,.08)}
+  .mod-num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+  .mod h3{font-family:var(--disp);font-weight:600;font-size:20px}
+  .mod p{font-size:14px;color:var(--ink-soft)}
+  .mod ul{list-style:none;margin-top:4px}
+  .mod li{font-size:13px;color:var(--ink-soft);padding:8px 0 8px 22px;border-top:1px dashed var(--line);position:relative}
+  .mod li::before{content:"→";position:absolute;left:0;color:var(--red);font-family:var(--mono);font-size:12px}
+  .mod.hot{border-color:var(--ink);background:var(--ink);color:#f0f0ee}
+  .mod.hot h3{color:#fff}.mod.hot p,.mod.hot li{color:#c3c7cd}.mod.hot li{border-color:rgba(255,255,255,.15)}
+  .mod.twinm{border-color:var(--cyan-dim);background:linear-gradient(180deg,#f2fcfd,#fff)}
+  .mod.twinm .mod-num,.mod.twinm li::before{color:var(--cyan-dim)}
+  .mod-flag{position:absolute;top:-1px;right:18px;background:var(--red);color:#fff;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px}
+  .mod-flag.c{background:var(--cyan-dim)}
+
+  /* DMAIC */
+  .dmaic{display:grid;grid-template-columns:repeat(5,1fr);margin-top:48px;border:1.5px solid var(--ink);background:var(--card);box-shadow:10px 10px 0 rgba(16,17,20,.08)}
+  @media(max-width:840px){.dmaic{grid-template-columns:1fr}}
+  .phase{padding:28px 22px;border-left:1px solid var(--line);transition:background .25s}
+  .phase:hover{background:#fbfbfa}
+  .phase:first-child{border-left:none}
+  @media(max-width:840px){.phase{border-left:none;border-top:1px solid var(--line)}.phase:first-child{border-top:none}}
+  .phase b{font-family:var(--disp);font-weight:700;font-size:38px;color:var(--red);display:block;line-height:1}
+  .phase h4{font-family:var(--disp);font-weight:600;font-size:16px;margin:10px 0 6px}
+  .phase p{font-size:13px;color:var(--steel)}
+  .phase .twtag{display:block;margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--cyan-dim);border-top:1px dashed var(--line);padding-top:10px}
+  .phase .twtag::before{content:"◈ ";font-weight:600}
+
+  /* STACK */
+  .stack-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+  @media(max-width:1000px){.stack-cols{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.stack-cols{grid-template-columns:1fr}}
+  .stack-col{background:var(--card);border:1px solid var(--line);padding:24px}
+  .stack-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--steel);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+
+  /* SERIES */
+  .series{border-top:1px solid var(--line);background:var(--card)}
+  .series-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  @media(max-width:840px){.series-grid{grid-template-columns:1fr}}
+  .series-card{border:1.5px solid var(--ink);box-shadow:10px 10px 0 var(--red);padding:34px 32px;background:#faf7f0}
+  .series-card .vol{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+  .series-card h3{font-family:var(--disp);font-weight:700;font-size:26px;line-height:1.15;margin-bottom:10px}
+  .series-card p{font-size:14px;color:var(--ink-soft)}
+  .series-topics{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+
+  .philo{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .philo-inner{max-width:800px;margin:0 auto;text-align:center;padding:90px 24px}
+  .philo blockquote{font-family:var(--disp);font-weight:500;font-size:clamp(22px,3.2vw,30px);line-height:1.4}
+  .philo blockquote span{color:var(--red)}
+  .philo cite{display:block;margin-top:22px;font-style:normal;font-family:var(--mono);font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--steel)}
+  .philo .note{margin-top:26px;font-size:15px;color:var(--ink-soft);max-width:580px;margin-inline:auto}
+
+  /* PERFIL */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;margin-top:10px}
+  @media(max-width:840px){.about-grid{grid-template-columns:1fr}}
+  .about-facts{background:var(--card);border:1.5px solid var(--ink);box-shadow:10px 10px 0 rgba(16,17,20,.1);padding:8px 28px}
+  .fact{display:flex;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .fact:last-child{border-bottom:none}
+  .fact small{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);padding-top:2px}
+  .fact b{font-weight:600;text-align:right}
+  .about-text p{margin-bottom:16px;color:var(--ink-soft);font-size:16px}
+  .about-text p strong{color:var(--ink)}
+
+  footer{background:var(--ink);color:#e9eaec;padding:92px 0 36px;position:relative;overflow:hidden}
+  footer::before{content:"σ";position:absolute;left:-60px;bottom:-160px;font-family:var(--disp);font-weight:700;font-size:560px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.05);pointer-events:none}
+  footer::after{content:"";position:absolute;width:560px;height:560px;right:-200px;top:-260px;background:radial-gradient(circle,var(--cyan-glow),transparent 65%);pointer-events:none}
+  .foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start;position:relative;z-index:1}
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+  footer h2{color:#fff}
+  footer .eyebrow{color:#9aa1ab}
+  .foot-links{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+  .foot-link{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.18);padding:18px 22px;text-decoration:none;font-family:var(--mono);font-size:13.5px;letter-spacing:.06em;transition:.2s;background:rgba(255,255,255,.02)}
+  .foot-link:hover{border-color:var(--red);background:rgba(232,25,44,.09);transform:translateX(4px)}
+  .foot-link span{color:#9aa1ab;font-size:10.5px;text-transform:uppercase;letter-spacing:.13em}
+  .foot-bottom{margin-top:68px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8d939c;position:relative;z-index:1}
+
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+    .ticker-track,.flow,.blink,.scan,.badge i,.node.now .dot,.an::after,.win-live i{animation:none}
+    .svc:hover,.case:hover,.mod:hover,.btn:hover,.an:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a href="#" class="wordmark" aria-label="Campos Twin Consulting">
+      <div class="sigma"><span>σ</span></div>
+      <div class="wm-text">CAMPOS<i>·</i>TWIN<small data-en="Continuous Improvement · Digital Twins">Mejora Continua · Gemelos Digitales</small></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicios" data-en="Services">Servicios</a></li>
+      <li><a href="#gemelos" class="tw" data-en="Digital twins">Gemelos digitales</a></li>
+      <li><a href="#demo" class="tw">Demo</a></li>
+      <li><a href="#red" class="tw" data-en="Network">La Red</a></li>
+      <li><a href="#casos" data-en="Case files">Expedientes</a></li>
+      <li><a href="#academia" data-en="Academy">Academia</a></li>
+      <li><a href="#ruta" data-en="MBB path">Ruta MBB</a></li>
+      <li><a href="#modalidades" data-en="Engagement">Modalidades</a></li>
+      <li><a href="#perfil" data-en="Profile">Perfil</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Idioma / Language"><button id="bES" class="on">ES</button><button id="bEN">EN</button></div>
+      <a href="#contacto" class="nav-cta" data-en="Contact">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>DMAIC</span><span>Digital twin <b class="c">◈</b> process</span><span>SPC <b>·</b> Control chart</span><span>DOE <b>·</b> Design of experiments</span><span>MSA <b>·</b> Gauge R&R</span><span>Simulation <b class="c">◈</b> What-if</span><span>CETOL <b>·</b> Stack-Up</span><span>PPAP <b>·</b> Core Tools</span><span>Python <b>·</b> Automation</span><span>Master Black Belt <b>·</b> in progress</span>
+    <span>DMAIC</span><span>Digital twin <b class="c">◈</b> process</span><span>SPC <b>·</b> Control chart</span><span>DOE <b>·</b> Design of experiments</span><span>MSA <b>·</b> Gauge R&R</span><span>Simulation <b class="c">◈</b> What-if</span><span>CETOL <b>·</b> Stack-Up</span><span>PPAP <b>·</b> Core Tools</span><span>Python <b>·</b> Automation</span><span>Master Black Belt <b>·</b> in progress</span>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badges">
+        <span class="badge"><i></i><span data-en="Six Sigma Black Belt">Six Sigma Black Belt</span></span>
+        <span class="badge live"><i></i><span data-en="Master Black Belt · in progress">Master Black Belt · en proceso</span></span>
+      </div>
+      <div class="eyebrow" data-en="Independent consultant · Manufacturing">Consultor independiente · Manufactura</div>
+      <h1 data-en="Processes under control.<br>Decisions proven in a <span class='tw'>digital twin</span> <em>before touching the plant.</em>">Procesos bajo control.<br>Decisiones probadas en un <span class="tw">gemelo digital</span> <em>antes de tocar la planta.</em></h1>
+      <p class="lead" data-en="I'm Genet Campos. I solve quality and variation problems with <strong>Six Sigma</strong> on the shop floor — Whirlpool, and Honda, Toyota, GM, Ford, Tesla, Rivian and Kia through automotive interiors — and now I take that discipline to the next level: <strong>process models and digital twins</strong> to simulate change before paying for a mistake.">Soy Genet Campos. Resuelvo problemas de calidad y variación con <strong>Six Sigma</strong> en piso — Whirlpool, y Honda, Toyota, GM, Ford, Tesla, Rivian y Kia desde interiores automotrices — y ahora llevo esa disciplina al siguiente nivel: <strong>modelos y gemelos digitales de proceso</strong> para simular el cambio antes de pagar por equivocarte.</p>
+      <div class="cta-row">
+        <a href="#demo" class="btn btn-primary" data-en="Try the live demo">Probar la demo en vivo</a>
+        <a href="#contacto" class="btn btn-ghost" data-en="Book a diagnostic">Agendar diagnóstico</a>
+      </div>
+    </div>
+
+    <div class="twin-card" aria-label="Plant and digital twin diagram">
+      <div class="twin-head"><b data-en="PLANT ⇄ DIGITAL TWIN">PLANTA ⇄ GEMELO DIGITAL</b><span data-en="sync · live">sync · en vivo</span></div>
+      <svg id="twin" viewBox="0 0 520 330" width="100%" role="img" aria-label="Diagram">
+        <g>
+          <polygon points="260,20 480,100 260,180 40,100" fill="rgba(47,212,230,.06)" stroke="#2fd4e6" stroke-width="1.2"/>
+          <text x="52" y="30" font-size="10" fill="#2fd4e6" letter-spacing="2" data-en="DIGITAL TWIN">GEMELO DIGITAL</text>
+          <g fill="none" stroke="#2fd4e6" stroke-width="1.2">
+            <polygon points="150,100 190,84 230,100 190,116"/><polygon points="150,100 150,112 190,128 190,116"/><polygon points="230,100 230,112 190,128 190,116"/>
+            <polygon points="270,80 310,64 350,80 310,96"/><polygon points="270,80 270,92 310,108 310,96"/><polygon points="350,80 350,92 310,108 310,96"/>
+            <polygon points="300,126 340,110 380,126 340,142"/><polygon points="300,126 300,138 340,154 340,142"/><polygon points="380,126 380,138 340,154 340,142"/>
+          </g>
+          <path d="M230 100 L270 80 M350 80 L380 126" stroke="#2fd4e6" stroke-width="1" stroke-dasharray="3 4" fill="none" class="flow"/>
+          <g class="scan"><line x1="70" y1="70" x2="450" y2="70" stroke="#2fd4e6" stroke-width="1" opacity=".55"/></g>
+          <circle cx="190" cy="84" r="3.5" fill="#2fd4e6" class="blink"/><circle cx="310" cy="64" r="3.5" fill="#2fd4e6" class="blink" style="animation-delay:.8s"/><circle cx="340" cy="110" r="3.5" fill="#e8192c" class="blink" style="animation-delay:1.5s"/>
+          <text x="352" y="106" font-size="9" fill="#e8192c">what-if ▸ −18% scrap</text>
+        </g>
+        <g fill="none" stroke-width="1.6">
+          <path d="M190 128 L190 214" stroke="#2fd4e6" class="flow"/>
+          <path d="M310 96 L310 214" stroke="#2fd4e6" class="flow"/>
+          <path d="M340 154 L340 214" stroke="#e8192c" class="flow rev"/>
+        </g>
+        <text x="198" y="176" font-size="9" fill="#8d939c" data-en="sensors · MES · SPC">sensores · MES · SPC</text>
+        <text x="348" y="190" font-size="9" fill="#e8192c" data-en="validated decision">decisión validada</text>
+        <g transform="translate(0,-10)">
+          <polygon points="260,198 480,278 260,358 40,278" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/>
+          <g fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="1.2">
+            <polygon points="150,278 190,262 230,278 190,294"/><polygon points="150,278 150,290 190,306 190,294"/><polygon points="230,278 230,290 190,306 190,294"/>
+            <polygon points="270,258 310,242 350,258 310,274"/><polygon points="270,258 270,270 310,286 310,274"/><polygon points="350,258 350,270 310,286 310,274"/>
+          </g>
+        </g>
+        <text x="52" y="310" font-size="10" fill="#c9ccd2" letter-spacing="2" data-en="PHYSICAL PLANT">PLANTA FÍSICA</text>
+      </svg>
+      <div class="twin-foot"><span data-en="◈ Simulate → validate → implement"><span class="c">◈</span> Simula → valida → implementa</span><span data-en="The floor only gets what already worked in the model">El piso solo recibe lo que ya funcionó en el modelo</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap strip-inner">
+    <div class="strip-item rv"><b>6<span>+</span></b><small data-en="Years in quality & CI">Años en calidad y CI</small></div>
+    <div class="strip-item rv"><b>BB → <span>MBB</span></b><small data-en="Black Belt · Master in progress">Black Belt · Master en proceso</small></div>
+    <div class="strip-item rv"><b>7</b><small data-en="End-customer OEMs served">OEMs finales atendidos</small></div>
+    <div class="strip-item rv"><b>κ=<span>0.94</span></b><small data-en="Proven statistical rigor">Rigor estadístico comprobado</small></div>
+  </div>
+</div>
+
+<div class="oems">
+  <div class="wrap">
+    <div class="oems-label rv" data-en="End-customer OEMs served in quality and interiors projects">OEMs finales atendidos en proyectos de calidad e interiores</div>
+    <div class="oems-row rv"><span class="oem">Honda</span><span class="oem">Toyota</span><span class="oem">GM</span><span class="oem">Ford</span><span class="oem">Tesla</span><span class="oem">Rivian</span><span class="oem">Kia</span></div>
+  </div>
+</div>
+
+<!-- ================= SERVICIOS ================= -->
+<section class="sec" id="servicios">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Sec 01 · Services">Sec 01 · Servicios</div>
+    <h2 class="rv" data-en="What I do for your plant">Lo que hago por tu planta</h2>
+    <p class="sec-sub rv" data-en="Projects with defined scope, measurable deliverables and knowledge transfer to your team. I don't sell hours: I sell solved problems.">Proyectos con alcance definido, entregables medibles y transferencia de conocimiento a tu equipo. No vendo horas: vendo problemas resueltos.</p>
+    <div class="svc-grid">
+      <div class="svc new rv" data-code="SVC-01"><div class="tick"></div><h3 data-en="Process digital twins">Gemelos digitales de proceso</h3><p data-en="A model calibrated with your real data to simulate scenarios, test changes and run virtual experiments without stopping production.">Modelo calibrado con tus datos reales para simular escenarios, probar cambios y correr experimentos virtuales sin parar producción.</p><span class="new-tag" data-en="◈ New">◈ Nuevo</span></div>
+      <div class="svc rv" data-code="SVC-02"><div class="tick"></div><h3 data-en="Six Sigma DMAIC projects">Proyectos Six Sigma DMAIC</h3><p data-en="Defect, scrap and variation reduction in critical processes. From project charter to control plan, with statistical validation of the improvement.">Reducción de defectos, scrap y variación en procesos críticos. Del project charter al plan de control, con validación estadística de la mejora.</p></div>
+      <div class="svc rv" data-code="SVC-03"><div class="tick"></div><h3>MSA / Gauge R&R</h3><p data-en="Repeatability and reproducibility for variable and attribute data (Kappa). Your measurement system stops lying to you before you decide with it.">Repetibilidad y reproducibilidad para variables y atributos (Kappa). Tu sistema de medición deja de mentirte antes de decidir con él.</p></div>
+      <div class="svc rv" data-code="SVC-04"><div class="tick"></div><h3 data-en="SPC implementation">Implementación de SPC</h3><p data-en="Control charts, capability studies (Cp/Cpk) and reaction plans. Process control on the floor, not in a file nobody opens.">Cartas de control, estudios de capacidad (Cp/Cpk) y planes de reacción. Control del proceso en piso, no en un archivo que nadie abre.</p></div>
+      <div class="svc rv" data-code="SVC-05"><div class="tick"></div><h3>Core Tools & PPAP</h3><p data-en="FMEA, control plans, APQP and PPAP packages for automotive customers. IATF compliance without the pain.">FMEA, planes de control, APQP y paquetes PPAP para clientes automotrices. Cumplimiento IATF sin sufrimiento.</p></div>
+      <div class="svc new rv" data-code="SVC-06"><div class="tick"></div><h3 data-en="DMAIC Yellow Belt Academy">Academia DMAIC Yellow Belt</h3><p data-en="One-day immersive workshop with a case, 3D virtual plant and character interviews. Your people learn by solving, not by listening.">Taller inmersivo de un día con caso, planta virtual 3D y entrevistas a personajes. Tu gente aprende resolviendo, no escuchando.</p><span class="new-tag" data-en="◈ New">◈ Nuevo</span></div>
+      <div class="svc rv" data-code="SVC-07"><div class="tick"></div><h3>Lean / 5S / Kaizen</h3><p data-en="Hands-on training for operators, technicians and engineers. With real cases from your floor.">Formación práctica para operadores, técnicos e ingenieros. En español, con casos reales de tu piso.</p></div>
+      <div class="svc rv" data-code="SVC-08"><div class="tick"></div><h3 data-en="Quality digitalization">Digitalización de calidad</h3><p data-en="Automatic dashboards and reports with Python and Looker Studio: Cpk per mold, LPA, 5S audits, early alerts.">Dashboards y reportes automáticos con Python y Looker Studio: Cpk por molde, LPA, auditorías 5S, alertas tempranas.</p></div>
+      <div class="svc rv" data-code="SVC-09"><div class="tick"></div><h3 data-en="Tolerance analysis">Análisis de tolerancias</h3><p data-en="Stack-up and CETOL to find out if the problem is in the design before blaming assembly.">Stack-up y CETOL para detectar si el problema está en el diseño antes de culpar al ensamble.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GEMELOS ================= -->
+<section class="sec dark-sec sec-twin" id="gemelos">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Sec 02 · New service line">Sec 02 · Línea de servicio nueva</div>
+    <h2 class="rv" data-en="Six Sigma + <em>digital twins</em>">Six Sigma + <em>gemelos digitales</em></h2>
+    <p class="sec-sub rv" data-en="A process digital twin is a living model of your line, fed by your own data. Six Sigma gives it what most twins lack: a validated measurement system, identified critical factors and the statistical rigor to trust what it simulates.">Un gemelo digital de proceso es un modelo vivo de tu línea, alimentado por tus propios datos. Six Sigma le da lo que la mayoría de los gemelos no tiene: sistema de medición validado, factores críticos identificados y rigor estadístico para confiar en lo que simula.</p>
+
+    <div class="levels">
+      <div class="level rv">
+        <span class="lv-n" data-en="Level 01 · Mirror">Nivel 01 · Espejo</span>
+        <h3 data-en="Real-state dashboard">Tablero de estado real</h3>
+        <p data-en="The floor, visible in near real time. First step: clean, trustworthy data.">El piso, visible en tiempo casi real. Primer paso: datos limpios y confiables.</p>
+        <ul><li data-en="Cpk, scrap and OEE per line or mold">Cpk, scrap y OEE por línea o molde</li><li data-en="Automatic SPC alerts">Alertas SPC automáticas</li><li>Python + Looker Studio</li></ul>
+        <div class="lv-bar"><i class="on"></i><i></i><i></i></div>
+      </div>
+      <div class="level rv">
+        <span class="lv-n" data-en="Level 02 · Model">Nivel 02 · Modelo</span>
+        <h3 data-en="Process simulation">Simulación del proceso</h3>
+        <p data-en="A calibrated model that answers “what if…?” without stopping production.">Un modelo calibrado que responde “¿y si…?” sin detener producción.</p>
+        <ul><li data-en="Flow, bottlenecks and line balancing">Flujo, cuellos de botella y balanceo</li><li data-en="Statistical models of critical factors (DOE)">Modelos estadísticos de factores críticos (DOE)</li><li data-en="Validated what-if scenarios">Escenarios what-if validados</li></ul>
+        <div class="lv-bar"><i class="on"></i><i class="on"></i><i></i></div>
+      </div>
+      <div class="level rv">
+        <span class="lv-n" data-en="Level 03 · Twin">Nivel 03 · Gemelo</span>
+        <h3 data-en="Connected digital twin">Gemelo con datos conectados</h3>
+        <p data-en="The model updates with the process and recommends adjustments before the defect appears.">El modelo se actualiza con el proceso y recomienda ajustes antes de que aparezca el defecto.</p>
+        <ul><li data-en="Sync with MES / sensors">Sincronización con MES / sensores</li><li data-en="Drift prediction and alerts">Predicción de desviación y alertas</li><li data-en="Decision loop: simulate → validate → execute">Ciclo de decisión: simular → validar → ejecutar</li></ul>
+        <div class="lv-bar"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      </div>
+    </div>
+
+    <div class="twin-why">
+      <div class="rv">
+        <h3 data-en="The experiment happens in the model. The savings, on the plant.">El experimento ocurre en el modelo. El ahorro, en la planta.</h3>
+        <p data-en="A DOE on the floor costs line downtime, material and customer patience. In a calibrated model you can <strong>explore hundreds of combinations</strong>, discard the bad ones and reach the plant only with the confirmation run.">Un DOE en piso cuesta paro de línea, material y paciencia del cliente. En un modelo calibrado puedes <strong>explorar cientos de combinaciones</strong>, descartar las malas y llegar a planta solo con la corrida de confirmación.</p>
+        <p data-en="My edge: I don't start with software, I start with the right question. <strong>If the measurement system isn't reliable, the twin only reproduces the error with better animation</strong> — that's why MSA comes first.">Mi ventaja: no empiezo por el software, empiezo por la pregunta correcta. <strong>Si el sistema de medición no es confiable, el gemelo solo reproduce el error con mejor animación</strong> — por eso el MSA va primero.</p>
+      </div>
+      <div class="loop rv">
+        <div class="loop-row"><b>1</b><div><span data-en="Validate data">Validar datos</span><i style="font-style:normal" data-en="MSA and cleaning: the twin inherits the truth of your measurements">MSA y limpieza: el gemelo hereda la verdad de tus mediciones</i></div></div>
+        <div class="loop-row"><b>2</b><div><span data-en="Model">Modelar</span><i style="font-style:normal" data-en="Critical variables and relationships, from data and DOE">Variables críticas y relaciones, con datos y DOE</i></div></div>
+        <div class="loop-row"><b>3</b><div><span data-en="Simulate">Simular</span><i style="font-style:normal" data-en="What-if scenarios and multi-Y optimization">Escenarios what-if y optimización de múltiples Y</i></div></div>
+        <div class="loop-row"><b>4</b><div><span data-en="Confirm on the floor">Confirmar en piso</span><i style="font-style:normal" data-en="Minimal pilot, statistically validated">Piloto mínimo, validado estadísticamente</i></div></div>
+        <div class="loop-row"><b>5</b><div><span data-en="Control">Controlar</span><i style="font-style:normal" data-en="SPC and control plan; the model recalibrates">SPC y plan de control; el modelo se recalibra</i></div></div>
+      </div>
+    </div>
+    <div class="twin-use rv">
+      <span class="ct" data-en="Scrap reduction">Reducción de scrap</span><span class="ct" data-en="Line balancing">Balanceo de línea</span><span class="ct" data-en="Injection parameter optimization">Optimización de parámetros de inyección</span><span class="ct" data-en="Capacity planning">Planeación de capacidad</span><span class="ct" data-en="Virtual operator training">Entrenamiento virtual de operadores</span><span class="ct" data-en="New program launch">Arranque de nuevos programas</span>
+    </div>
+    <p class="twin-note rv" data-en="Realistic scope: each twin is built in stages and per process. We start with a bounded pilot on one line or one critical defect, measure the return, and scale only if the numbers justify it.">Alcance realista: cada gemelo se construye por etapas y por proceso. Empezamos con un piloto acotado en una línea o un defecto crítico, medimos el retorno y escalamos solo si los números lo justifican.</p>
+  </div>
+</section>
+
+<!-- ================= DEMO ================= -->
+<section class="sec dark-sec" id="demo" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Sec 03 · Live preview">Sec 03 · Vistazo en vivo</div>
+    <h2 class="rv" data-en="This is what a <em>twin</em> looks like">Así se ve un <em>gemelo</em> por dentro</h2>
+    <p class="sec-sub rv" data-en="Move the sliders: the line, the control chart and the capability map react together. It's a generic, illustrative model (a made-up molding line) — no data from any plant or customer.">Mueve los controles: la línea, la carta de control y el mapa de capacidad reaccionan juntos. Es un modelo genérico e ilustrativo (una línea de moldeo inventada) — sin datos de ninguna planta ni cliente.</p>
+
+    <div class="win rv">
+      <div class="win-bar">
+        <div class="win-dots"><i></i><i></i><i></i></div>
+        <div class="win-url">twin.campos-twin.demo / line-A · synthetic-data</div>
+        <div class="win-live"><i></i><span data-en="simulating">simulando</span></div>
+      </div>
+      <div class="dash">
+        <aside class="ctrl">
+          <h4 data-en="Scenarios">Escenarios</h4>
+          <div class="presets">
+            <button id="pBase" data-en="◉ Current line (baseline)">◉ Línea actual (baseline)</button>
+            <button id="pOpt" class="on" data-en="◈ Twin-optimized">◈ Optimizado con el gemelo</button>
+            <button id="pFast" data-en="⚠ Aggressive (short cycle)">⚠ Agresivo (ciclo corto)</button>
+          </div>
+          <h4 data-en="Process parameters">Parámetros de proceso</h4>
+          <div class="sl"><label><span data-en="Melt temperature">Temperatura</span><b id="vT">210 °C</b></label><input type="range" id="sT" min="180" max="240" step="1" value="210"></div>
+          <div class="sl"><label><span data-en="Pack pressure">Presión</span><b id="vP">90 bar</b></label><input type="range" id="sP" min="60" max="120" step="1" value="90"></div>
+          <div class="sl"><label><span data-en="Cycle time">Tiempo de ciclo</span><b id="vC">32 s</b></label><input type="range" id="sC" min="22" max="40" step="0.5" value="32"></div>
+          <div class="disc" data-en="Illustrative model with synthetic data. Real twins are calibrated with your measurements (after MSA).">Modelo ilustrativo con datos sintéticos. Los gemelos reales se calibran con tus mediciones (después de un MSA).</div>
+        </aside>
+        <div class="panel">
+          <div class="kpis">
+            <div class="kpi"><small>Scrap</small><b id="kS">–</b><em id="dS">–</em></div>
+            <div class="kpi"><small>Cpk</small><b id="kC">–</b><em id="dC">–</em></div>
+            <div class="kpi"><small data-en="Good parts / h">Piezas buenas / h</small><b id="kH">–</b><em id="dH">–</em></div>
+            <div class="kpi"><small data-en="Predicted mean (mm)">Media predicha (mm)</small><b id="kM">–</b><em id="dM">–</em></div>
+          </div>
+          <div class="box">
+            <div class="box-h"><b data-en="LINE A · ACCELERATED SIMULATION">LÍNEA A · SIMULACIÓN ACELERADA</b><span><span class="stat-ok" id="cOK">OK 0</span> · <span style="color:var(--red)" id="cNOK">NOK 0</span></span></div>
+            <canvas id="cLine" height="150"></canvas>
+          </div>
+          <div class="two">
+            <div class="box">
+              <div class="box-h"><b data-en="X̄ CHART · LIVE (n=5)">CARTA X̄ · EN VIVO (n=5)</b><span class="alarm" id="alarm" data-en="● OUT OF CONTROL">● FUERA DE CONTROL</span></div>
+              <canvas id="cSpc" height="200"></canvas>
+            </div>
+            <div class="box">
+              <div class="box-h"><b data-en="CAPABILITY MAP · VIRTUAL DOE">MAPA DE CAPACIDAD · DOE VIRTUAL</b><span data-en="click to move ▸">clic para mover ▸</span></div>
+              <canvas id="cMap" height="200" style="cursor:crosshair"></canvas>
+            </div>
+          </div>
+          <div class="box cmp">
+            <div class="box-h" style="margin:-12px -14px 8px"><b data-en="SCENARIO vs BASELINE">ESCENARIO vs BASELINE</b></div>
+            <div id="cmpRows"></div>
+            <div class="legend-mini" style="padding:6px 0 0"><span data-en="Baseline">Baseline</span><span class="s" data-en="Scenario">Escenario</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= RED ================= -->
+<section class="sec dark-sec" id="red" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Sec 04 · The network twin">Sec 04 · El gemelo de la red</div>
+    <h2 class="rv" data-en="From one line to <em>a whole plant network</em>">De una línea a <em>toda una red de plantas</em></h2>
+    <p class="sec-sub rv" data-en="Beyond the process twin, I build network-level twins: layout, flows, SQDCP indicators, VSM and action tracking in a single view, shared by every plant. Below: real captures (redacted) and an interactive, anonymized recreation with fictitious plant names, figures and customers.">Más allá del gemelo de proceso, construyo gemelos de red: layout, flujos, indicadores SQDCP, VSM y seguimiento de acciones en una sola vista compartida por todas las plantas. Abajo: capturas reales (censuradas) y una recreación interactiva y anonimizada, con nombres de plantas, cifras y clientes ficticios.</p>
+
+    <div class="win rv">
+      <div class="win-bar">
+        <div class="win-dots"><i></i><i></i><i></i></div>
+        <div class="win-url" data-en="network-twin / region-north · anonymized view">network-twin / region-norte · vista anonimizada</div>
+        <div class="win-live"><i></i><span data-en="shared data">datos compartidos</span></div>
+      </div>
+      <div class="red-top">
+        <div class="tabs"><button id="tvNet" class="on" data-en="Network map">Mapa de la red</button><button id="tvPlant" data-en="Plant layout + VSM">Layout de planta + VSM</button></div>
+        <div class="layers"><small data-en="Twin layers">Capas del gemelo</small><button id="lyFlow" class="on" data-en="Flow">Flujo</button><button id="lyQual" data-en="Quality">Calidad</button><button id="lyAct" data-en="Actions">Acciones</button><button id="lyCap" data-en="Capacity">Capacidad</button></div>
+      </div>
+      <div class="red-body">
+        <div class="red-map" id="redMap"><div class="tip" id="redTip"></div><svg id="redSvg" viewBox="0 0 760 380" role="img" aria-label="Network twin"></svg></div>
+        <aside class="red-side" id="redSide"></aside>
+      </div>
+      <div class="vsm" id="vsm" style="display:none"></div>
+      <div class="red-note"><span data-en="Fictitious data · no plant, customer or employee information">Datos ficticios · sin información de plantas, clientes ni personal</span><span data-en="Click a plant or a station ▸">Haz clic en una planta o estación ▸</span></div>
+    </div>
+
+    <div class="gal-head rv"><span data-en="◈ Real captures · redacted">◈ Capturas reales · censuradas</span></div>
+    <div class="gal rv">
+      <figure class="gf wide"><button class="gb" data-src="img/red-planta.jpg"><img src="img/red-planta.jpg" alt="3D plant twin" loading="lazy"></button>
+        <figcaption><b data-en="3D plant twin">Gemelo 3D de planta</b><span data-en="Full-scale model of a plant: buildings, injection presses, assembly lines, racks and logistics — navigable from any angle.">Modelo a escala de una planta completa: naves, prensas de inyección, líneas de ensamble, racks y logística — navegable desde cualquier ángulo.</span></figcaption></figure>
+      <figure class="gf"><button class="gb" data-src="img/red-linea.jpg"><img src="img/red-linea.jpg" alt="Assembly line detail" loading="lazy"></button>
+        <figcaption><b data-en="Line-level detail">Detalle a nivel línea</b><span data-en="Stations, operators, flow arrows, safety zones and material racks, to validate balancing and ergonomics before moving anything.">Estaciones, operadores, flechas de flujo, zonas de seguridad y racks de material, para validar balanceo y ergonomía antes de mover algo.</span></figcaption></figure>
+      <figure class="gf"><button class="gb" data-src="img/red-vsm.jpg"><img src="img/red-vsm.jpg" alt="Interactive VSM" loading="lazy"></button>
+        <figcaption><b data-en="Interactive VSM / process map">VSM / mapa de proceso interactivo</b><span data-en="Value stream with layers (information, transfer, kanban, quality, timeline, OEE), cycle times, WIP and defect flags per process.">Cadena de valor con capas (información, traslado, kanban, calidad, línea de tiempo, OEE), tiempos de ciclo, WIP y banderas de defecto por proceso.</span></figcaption></figure>
+    </div>
+    <p class="red-cens rv" data-en="Captures redacted for confidentiality: names, logos, customers and figures hidden or blurred. Click to enlarge.">Capturas censuradas por confidencialidad: nombres, logos, clientes y cifras ocultos o desenfocados. Clic para ampliar.</p>
+    <div id="lb" class="lb" role="dialog" aria-modal="true"><img alt=""></div>
+  </div>
+</section>
+
+<!-- ================= ARQUITECTURA ================= -->
+<section class="sec dark-sec" id="arquitectura" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Sec 05 · How it's built">Sec 05 · Cómo se construye</div>
+    <h2 class="rv" data-en="Architecture of a <em>process twin</em>">Arquitectura de un <em>gemelo de proceso</em></h2>
+    <p class="sec-sub rv" data-en="From the sensor to the decision, with statistical validation at every step. Technology-agnostic: I adapt to the systems you already have.">Del sensor a la decisión, con validación estadística en cada paso. Agnóstico de tecnología: me adapto a los sistemas que ya tienes.</p>
+
+    <div class="arch">
+      <div class="an rv"><small>01</small><h4 data-en="Sources">Fuentes</h4><p data-en="Sensors, PLC, MES, QMS, inspection and spreadsheets">Sensores, PLC, MES, QMS, inspección y hojas de cálculo</p></div>
+      <div class="an rv"><small>02</small><h4 data-en="Data & MSA">Datos & MSA</h4><p data-en="Cleaning, traceability and validation of the measurement system">Limpieza, trazabilidad y validación del sistema de medición</p></div>
+      <div class="an rv"><small>03</small><h4 data-en="Process model">Modelo de proceso</h4><p data-en="DOE, regression and process-flow simulation">DOE, regresión y simulación del flujo del proceso</p></div>
+      <div class="an rv"><small>04</small><h4 data-en="Digital twin">Gemelo digital</h4><p data-en="What-if scenarios, multi-Y optimization, drift prediction">Escenarios what-if, optimización multi-Y, predicción de desviación</p></div>
+      <div class="an rv"><small>05</small><h4 data-en="Dashboard & alerts">Tablero & alertas</h4><p data-en="SPC, KPIs and recommendations for the process owner">SPC, KPIs y recomendaciones para el dueño del proceso</p></div>
+      <div class="an rv"><small>06</small><h4 data-en="Decision on the floor">Decisión en piso</h4><p data-en="Pilot, confirmation and control plan; the loop recalibrates the model">Piloto, confirmación y plan de control; el ciclo recalibra el modelo</p></div>
+    </div>
+
+    <div class="road">
+      <div class="rd rv"><small data-en="Weeks 1–2">Semanas 1–2</small><h4 data-en="Diagnosis">Diagnóstico</h4><p data-en="Choose the process, the critical defect and the success metric. Inventory of available data.">Elegir el proceso, el defecto crítico y la métrica de éxito. Inventario de datos disponibles.</p></div>
+      <div class="rd rv"><small data-en="Weeks 3–6">Semanas 3–6</small><h4 data-en="Data & MSA">Datos & MSA</h4><p data-en="Validate measurement, clean data, baseline with Cp/Cpk.">Validar medición, limpiar datos, línea base con Cp/Cpk.</p></div>
+      <div class="rd rv"><small data-en="Weeks 7–10">Semanas 7–10</small><h4 data-en="Model & simulation">Modelo & simulación</h4><p data-en="Build and calibrate the model; virtual DOE and what-if scenarios.">Construir y calibrar el modelo; DOE virtual y escenarios what-if.</p></div>
+      <div class="rd rv"><small data-en="Weeks 11–13">Semanas 11–13</small><h4 data-en="Pilot & decision">Piloto & decisión</h4><p data-en="Confirm on the floor, measure return, decide whether to scale.">Confirmar en piso, medir el retorno y decidir si se escala.</p></div>
+    </div>
+
+    <div class="roi rv">
+      <div>
+        <h3 data-en="Quick return estimate">Estimador rápido de retorno</h3>
+        <p data-en="Illustrative calculation, not a promise: enter your annual scrap cost and the reduction you want to aim for in the pilot.">Cálculo ilustrativo, no una promesa: ingresa tu costo anual de scrap y la reducción que quieres buscar en el piloto.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+          <div class="sl" style="margin:0"><label><span data-en="Annual scrap cost (USD)">Costo anual de scrap (USD)</span></label><input type="number" id="rS" value="250000" min="0" step="10000"></div>
+          <div class="sl" style="margin:0"><label><span data-en="Target reduction">Reducción objetivo</span><b id="rPv">30%</b></label><input type="range" id="rP" min="5" max="70" value="30" style="margin-top:14px"></div>
+        </div>
+      </div>
+      <div class="roi-out"><small data-en="Estimated annual savings">Ahorro anual estimado</small><b id="rOut">$75,000</b><small data-en="USD / year, before pilot cost">USD / año, antes del costo del piloto</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPEDIENTES ================= -->
+<section class="sec sec-cases" id="casos">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Sec 06 · Technical case files">Sec 06 · Expedientes técnicos</div>
+    <h2 class="rv" data-en="Real problems, classified and closed">Problemas reales, clasificados y cerrados</h2>
+    <p class="sec-sub rv" data-en="Each problem has a different nature — design, process or measurement system — and attacking it with the wrong tool costs months. Cases executed in high-volume manufacturing.">Cada problema tiene una naturaleza distinta — diseño, proceso o sistema de medición — y atacarlo con la herramienta equivocada cuesta meses. Casos ejecutados en manufactura de alto volumen.</p>
+    <div class="legend rv">
+      <span><i class="l-des"></i><b style="font-weight:400" data-en="Design problem">Problema de diseño</b></span><span><i class="l-pro"></i><b style="font-weight:400" data-en="Process problem">Problema de proceso</b></span><span><i class="l-med"></i><b style="font-weight:400" data-en="Measurement system">Sistema de medición</b></span>
+    </div>
+    <div class="case-grid">
+      <article class="case featured rv">
+        <div class="case-side">
+          <div><div class="kappa">κ = <i>0.935</i></div><div class="kappa-sub" data-en="vs. reference · inter-rater κ = 1.000">vs. referencia · κ inter-evaluador = 1.000</div></div>
+          <span class="stamp stamp-med" style="align-self:flex-start" data-en="Measurement system">Sistema de medición</span>
+        </div>
+        <div class="case-body">
+          <div class="case-bar" style="border-bottom:none;padding:0 0 6px"><span class="exp" data-en="EXP-04 · Attribute MSA">EXP-04 · MSA por atributos</span></div>
+          <div class="case-org"><span data-en="Ford customer">Cliente Ford</span> <em data-en="· EOL vision system · AIAG MSA-4">· Sistema de visión EOL · AIAG MSA-4</em></div>
+          <h3 data-en="End-of-line inspection camera validation">Validación de cámara de inspección de fin de línea</h3>
+          <p data-en="Full Kappa study — 50 parts, 3 appraisers, 3 replicates — to certify an automated vision system against the customer's criterion. Effectiveness of all appraisers above the AIAG 90% threshold, and detection of a systematic criterion bias on a borderline part that caused recurring false alarms: the system wasn't miscalibrated, it was misspecified.">Estudio Kappa completo — 50 piezas, 3 evaluadores, 3 réplicas — para certificar un sistema de visión automatizado contra el criterio del cliente. Effectivity de todos los evaluadores por encima del umbral AIAG del 90%, y detección de un sesgo sistemático de criterio en una pieza límite que generaba falsas alarmas recurrentes: el sistema no estaba mal calibrado, estaba mal especificado.</p>
+          <div class="case-tools"><span class="ct hi" data-en="Cohen's Kappa">Kappa de Cohen</span><span class="ct">AIAG MSA</span><span class="ct" data-en="Effectiveness">Effectivity</span><span class="ct" data-en="Bias analysis">Análisis de sesgo</span></div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <div class="case-bar"><span class="exp" data-en="EXP-01 · Dimensional analysis">EXP-01 · Análisis dimensional</span><span class="stamp stamp-des" data-en="Design problem">Problema de diseño</span></div>
+        <div class="case-body">
+          <div class="case-org">Whirlpool Ramos Arizpe <em>· CUDA & ZEUS · Side-by-Side Premium</em></div>
+          <h3 data-en="Door bounce / door not seal">Puerta rebota (door bounce / door not seal)</h3>
+          <p data-en="The door wasn't the problem — the design was. Dimensional-analysis workshop with CETOL-assisted tolerance stack-up to show the sealing and bounce failure came from the design's tolerance accumulation, not from the assembly operation.">La puerta no era el problema — el diseño lo era. Workshop de análisis dimensional con stack-up de tolerancias asistido por CETOL para demostrar que la falla de sellado y rebote provenía de la acumulación de tolerancias del diseño, no de la operación de ensamble.</p>
+          <div class="case-tools"><span class="ct hi">CETOL</span><span class="ct hi">Tolerance Stack-Up</span><span class="ct">GD&T</span><span class="ct" data-en="Technical workshop">Workshop técnico</span></div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <div class="case-bar"><span class="exp" data-en="EXP-02 · Black Belt project">EXP-02 · Proyecto Black Belt</span><span class="stamp stamp-pro" data-en="Process problem">Problema de proceso</span></div>
+        <div class="case-body">
+          <div class="case-org">Whirlpool Ramos Arizpe <em data-en="· CUDA & ZEUS · SxS Premium · 4 lines">· CUDA & ZEUS · SxS Premium · 4 líneas</em></div>
+          <h3 data-en="Door gasket peeling">Gasket despegado en puerta</h3>
+          <p data-en="Recurring gasket adhesion defect across four assembly lines. Full Black Belt project: MSA to validate defect measurement, DOE to isolate critical factors and a control plan to sustain the improvement on all four lines at once.">Defecto recurrente de adhesión de gasket a lo largo de cuatro líneas de ensamble. Proyecto Black Belt completo: MSA para validar la medición del defecto, DOE para aislar los factores críticos y plan de control para sostener la mejora en las cuatro líneas a la vez.</p>
+          <div class="case-tools"><span class="ct hi">DMAIC</span><span class="ct hi">DOE</span><span class="ct">MSA</span><span class="ct" data-en="Control plan">Plan de control</span></div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <div class="case-bar"><span class="exp" data-en="EXP-03 · Focused improvement">EXP-03 · Mejora enfocada</span><span class="stamp stamp-pro" data-en="Process problem">Problema de proceso</span></div>
+        <div class="case-body">
+          <div class="case-org">Whirlpool Ramos Arizpe <em data-en="· CUDA & ZEUS · SxS Premium · 1 line">· CUDA & ZEUS · SxS Premium · 1 línea</em></div>
+          <h3 data-en="Gasket drag">Gasket arrastra</h3>
+          <p data-en="Friction defect concentrated on a single line. Comparative analysis against defect-free lines to isolate the diverging process variable and close it without touching what worked.">Defecto de fricción concentrado en una sola línea. Análisis comparativo contra las líneas sin defecto para aislar la variable de proceso divergente y cerrarla sin tocar lo que sí funcionaba.</p>
+          <div class="case-tools"><span class="ct hi" data-en="Comparative analysis">Análisis comparativo</span><span class="ct">SPC</span><span class="ct" data-en="Problem solving">Solución de problemas</span></div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <div class="case-bar"><span class="exp" data-en="EXP-05 · Customer quality">EXP-05 · Calidad de cliente</span><span class="stamp stamp-pro" data-en="Process problem">Problema de proceso</span></div>
+        <div class="case-body">
+          <div class="case-org">DAIMAY Planta 1 <em data-en="· Honda customer · Automotive interiors">· Cliente Honda · Interiores automotrices</em></div>
+          <h3 data-en="Sun visor rattle noise">Rattle noise en visera</h3>
+          <p data-en="Perception defect that demanded serious statistics: <strong>blocked DOE</strong> to separate experimental noise (lots, cavities, shifts) from real variables, and <strong>multiple output Ys</strong> optimized together. Killing the rattle isn't enough if you degrade function.">Defecto de percepción que exigía estadística seria: <strong>DOE con bloques</strong> para aislar el ruido experimental (lotes, cavidades, turnos) de las variables reales, y <strong>múltiples Y de salida</strong> optimizadas a la vez. No basta con matar el rattle si degradas la función.</p>
+          <div class="case-tools"><span class="ct hi" data-en="Blocked DOE">DOE con bloques</span><span class="ct hi" data-en="Multiple Y">Múltiples Y</span><span class="ct">RCA</span><span class="ct" data-en="OEM response">Respuesta a OEM</span></div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <div class="case-bar"><span class="exp" data-en="EXP-06 · Customer quality">EXP-06 · Calidad de cliente</span><span class="stamp stamp-pro" data-en="Process problem">Problema de proceso</span></div>
+        <div class="case-body">
+          <div class="case-org">DAIMAY Planta 1 <em data-en="· Honda customer · Automotive interiors">· Cliente Honda · Interiores automotrices</em></div>
+          <h3 data-en="Sun visor won't stay closed">Visera abierta</h3>
+          <p data-en="Visor that doesn't hold the closed position, attacked with <strong>blocked DOE and multiple response variables</strong>: holding torque and opening condition as simultaneous Ys. The winning setting fixed both failures with a single design — two problems, one matrix.">Visera que no retiene posición cerrada, atacada con <strong>DOE con bloques y múltiples variables de respuesta</strong>: par de retención y condición de apertura como Y simultáneas. La configuración ganadora resolvió ambas fallas con un solo diseño — dos problemas, una matriz.</p>
+          <div class="case-tools"><span class="ct hi" data-en="Blocked DOE">DOE con bloques</span><span class="ct hi" data-en="Multiple Y">Múltiples Y</span><span class="ct">8D</span><span class="ct" data-en="Effectiveness verification">Verificación de efectividad</span></div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <div class="case-bar"><span class="exp" data-en="EXP-07 · Failure analysis">EXP-07 · Análisis de falla</span><span class="stamp stamp-pro" data-en="Process problem">Problema de proceso</span></div>
+        <div class="case-body">
+          <div class="case-org">Whirlpool Ramos Arizpe <em data-en="· Cross-platform comparison">· Comparativo entre plataformas</em></div>
+          <h3 data-en="Coupling failure">Falla de coupling</h3>
+          <p data-en="Comparative torque and software analysis across product platforms to isolate the root cause of coupling failures. The answer was in the difference between platforms, not within a single one.">Análisis comparativo de torque y software entre plataformas para aislar la causa raíz de fallas de acoplamiento. La respuesta estaba en la diferencia entre plataformas, no dentro de una sola.</p>
+          <div class="case-tools"><span class="ct hi" data-en="Torque analysis">Análisis de torque</span><span class="ct" data-en="Correlation">Correlación</span><span class="ct">RCA</span></div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <div class="case-bar"><span class="exp" data-en="EXP-08 · Strategy">EXP-08 · Estrategia</span><span class="stamp stamp-str" data-en="CI strategy">Estrategia CI</span></div>
+        <div class="case-body">
+          <div class="case-org">DAIMAY <em data-en="· Regional multi-plant network">· Red regional multi-planta</em></div>
+          <h3 data-en="Continuous-improvement function built from scratch">Función de mejora continua desde cero</h3>
+          <p data-en="Design and rollout of the regional CI department: Six Sigma project governance, 5S and Kaizen deployment, team training and digitalization of LPA and 5S audits. Not a project — a system that generates projects.">Diseño e implementación del departamento regional de CI: gobernanza de proyectos Six Sigma, despliegue de 5S y Kaizen, formación de equipos y digitalización de auditorías LPA y 5S. No un proyecto — un sistema que genera proyectos.</p>
+          <div class="case-tools"><span class="ct hi" data-en="CI governance">Gobernanza CI</span><span class="ct">5S / Kaizen</span><span class="ct" data-en="LPA digitalization">Digitalización LPA</span><span class="ct" data-en="Multi-plant">Multi-planta</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACADEMIA ================= -->
+<section class="sec" id="academia">
+  <div class="wrap acad-grid">
+    <div>
+      <div class="eyebrow rv" data-en="Sec 07 · Academy">Sec 07 · Academia</div>
+      <h2 class="rv" data-en="DMAIC Yellow Belt workshop: learn by solving a case">Taller DMAIC Yellow Belt: aprender resolviendo un caso</h2>
+      <p class="sec-sub rv" data-en="A full day with an integrative case (DP-220). The team walks a virtual plant, interviews the characters, finds the cause and takes it all the way to an A3. The facilitator asks; the team finds the answer.">Un día completo con un caso integrador (DP-220). El equipo recorre una planta virtual, entrevista a los personajes, descubre la causa y la lleva hasta un A3. El facilitador pregunta; el equipo encuentra la respuesta.</p>
+      <ul class="acad-list">
+        <li class="rv"><b>01</b><span data-en="<strong>3D virtual plant</strong> — walkable gemba, measurements and interviews with natural voices. No internet or installation needed."><strong>Planta virtual en 3D</strong> — gemba recorrible, mediciones y entrevistas con voces en español. Sin internet ni instalación.</span></li>
+        <li class="rv"><b>02</b><span data-en="<strong>Complete package</strong> — facilitator guide, participant workbook, case files and cards, A3 posters, 1x1 sheets and videos."><strong>Paquete completo</strong> — guía del facilitador, cuaderno del participante, expedientes y tarjetas, pósters A3, hojas 1x1 y videos.</span></li>
+        <li class="rv"><b>03</b><span data-en="<strong>Measured learning</strong> — PRE/POST test, certificate and 30/60/90-day commitment."><strong>Medición real del aprendizaje</strong> — prueba PRE/POST, certificado y compromiso 30/60/90 días.</span></li>
+        <li class="rv"><b>04</b><span data-en="<strong>Customizable</strong> — adapted to your plant's data and defects when you want to move from the fictional case to your own."><strong>Personalizable</strong> — se adapta a los datos y defectos de tu planta cuando quieras pasar del caso ficticio al propio.</span></li>
+      </ul>
+    </div>
+    <div class="agenda rv">
+      <div class="agenda-h" data-en="Sample agenda · ~7 hours">Agenda tipo · ~7 horas</div>
+      <h3 data-en="From 1x1 to A3 in one day">Del 1x1 al A3 en un día</h3>
+      <div class="ag-row"><b>0:00</b><span data-en="Opening, containment and PRE test">Apertura, contención y prueba PRE</span></div>
+      <div class="ag-row"><b>0:35</b><span data-en="Chaotic meeting and facts vs. opinions exercise">Junta caótica y ejercicio de hechos vs. opiniones</span></div>
+      <div class="ag-row hl"><b>0:50</b><span data-en="Gemba: virtual plant, interviews, 1x1 sheet">Gemba: planta virtual, entrevistas, hoja 1x1</span></div>
+      <div class="ag-row"><b>1:35</b><span data-en="Gate: does the zone control 100% of the cause?">Compuerta: ¿la zona controla el 100% de la causa?</span></div>
+      <div class="ag-row"><b>2:00</b><span data-en="Define and Measure">Define y Measure</span></div>
+      <div class="ag-row"><b>4:00</b><span data-en="Analyze: Pareto, Ishikawa, 5 whys, tokens">Analyze: Pareto, Ishikawa, 5 porqués, fichas</span></div>
+      <div class="ag-row"><b>5:30</b><span data-en="Improve and Control">Improve y Control</span></div>
+      <div class="ag-row hl"><b>6:40</b><span data-en="Closing: A3, POST test and 30/60/90">Cierre: A3, prueba POST y 30/60/90</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RUTA MBB ================= -->
+<section class="sec path" id="ruta">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Sec 08 · Path">Sec 08 · Trayectoria</div>
+    <h2 class="rv" data-en="Path to Master Black Belt">Ruta hacia Master Black Belt</h2>
+    <p class="sec-sub rv" data-en="A Master Black Belt doesn't just solve projects: they train others, govern the portfolio and bring the method to strategy. I'm building that profile in public.">Un Master Black Belt no solo resuelve proyectos: forma a otros, gobierna el portafolio y lleva el método a la estrategia. Estoy construyendo ese perfil en público.</p>
+    <div class="track">
+      <div class="node done rv"><div class="dot">✓</div><small data-en="Foundation">Fundamento</small><h4 data-en="Quality & Six Sigma">Calidad & Six Sigma</h4><p data-en="SPC, MSA, DOE and core tools in premium refrigeration and automotive.">SPC, MSA, DOE y core tools en refrigeración premium y automotriz.</p><span class="st" data-en="Consolidated">Consolidado</span></div>
+      <div class="node done rv"><div class="dot">✓</div><small data-en="Certification">Certificación</small><h4>Black Belt</h4><p data-en="Complete projects with statistical validation across multiple lines and OEMs.">Proyectos completos con validación estadística en múltiples líneas y OEMs.</p><span class="st" data-en="Certified">Certificado</span></div>
+      <div class="node now rv"><div class="dot">3</div><small data-en="In progress">En curso</small><h4>Master Black Belt</h4><p data-en="Facilitator training, Green and Yellow Belt mentoring, portfolio governance and advanced statistics.">Formación de facilitadores, mentoría de Green y Yellow Belts, gobierno de portafolios y estadística avanzada.</p><span class="st" data-en="In progress">En proceso</span></div>
+      <div class="node next rv"><div class="dot">4</div><small data-en="Horizon">Horizonte</small><h4 data-en="Digital twins">Gemelos digitales</h4><p data-en="Integrate modeling and simulation as the natural extension of Six Sigma on the plant floor.">Integrar modelado y simulación como extensión natural del Six Sigma en la planta.</p><span class="st" data-en="Active development">Desarrollo activo</span></div>
+    </div>
+    <div class="mbb-box">
+      <div class="mbb rv"><b data-en="Mentoring">Mentoría</b><p data-en="Coaching internal Green and Yellow Belts so the program sustains itself without depending on a consultant.">Coaching a Green Belts y Yellow Belts internos para que el programa se sostenga sin depender de un consultor.</p></div>
+      <div class="mbb rv"><b data-en="Portfolio governance">Gobierno de portafolio</b><p data-en="Selecting and prioritizing projects by financial impact, not by who shouts the loudest.">Selección y priorización de proyectos por impacto financiero, no por quién grita más fuerte.</p></div>
+      <div class="mbb rv"><b data-en="Advanced statistics">Estadística avanzada</b><p data-en="Multivariable DOE, predictive models and simulation: the base of any reliable digital twin.">DOE multivariable, modelos predictivos y simulación: la base de cualquier gemelo digital confiable.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODALIDADES ================= -->
+<section class="sec" id="modalidades">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Sec 09 · Engagement models">Sec 09 · Modalidades de colaboración</div>
+    <h2 class="rv" data-en="Four ways to work together">Cuatro formas de trabajar juntos</h2>
+    <p class="sec-sub rv" data-en="From a one-off problem to building internal capability. All include knowledge transfer — the goal is that your team won't need me forever.">Desde un problema puntual hasta construir capacidad interna. Todas incluyen transferencia de conocimiento — el objetivo es que tu equipo no me necesite para siempre.</p>
+    <div class="mod-grid">
+      <div class="mod rv"><span class="mod-num">Mod. A</span><h3 data-en="Fixed-scope project">Proyecto cerrado</h3><p data-en="One problem, one scope, one deliverable.">Un problema, un alcance, un entregable.</p>
+        <ul><li data-en="Success metric defined by contract">Métrica de éxito definida por contrato</li><li data-en="4–12 weeks">4–12 semanas</li><li data-en="Closes with control plan">Cierre con plan de control</li></ul></div>
+      <div class="mod hot rv"><span class="mod-flag" data-en="Most requested">Más solicitado</span><span class="mod-num" style="color:var(--red)">Mod. B</span><h3 data-en="Monthly support">Acompañamiento mensual</h3><p data-en="Technical arm of your quality or CI management on site.">Brazo técnico de tu gerencia de calidad o CI en planta.</p>
+        <ul><li data-en="Fixed days on site + remote support">Días fijos en planta + soporte remoto</li><li data-en="CI project portfolio management">Gestión del portafolio CI</li><li data-en="Green Belt coaching">Coaching a Green Belts</li></ul></div>
+      <div class="mod twinm rv"><span class="mod-flag c" data-en="New">Nuevo</span><span class="mod-num">Mod. C</span><h3 data-en="Digital twin pilot">Piloto de gemelo digital</h3><p data-en="One critical process or defect modeled and simulated, with measurable return.">Un proceso o defecto crítico modelado y simulado, con retorno medible.</p>
+        <ul><li data-en="MSA and data cleaning first">MSA y limpieza de datos primero</li><li data-en="Model and what-if scenarios">Modelo y escenarios what-if</li><li data-en="Scale-up decision backed by numbers">Decisión de escalar con números</li></ul></div>
+      <div class="mod rv"><span class="mod-num">Mod. D</span><h3 data-en="In-company training">Entrenamiento in-company</h3><p data-en="Hands-on training with real cases from your plant, including the DMAIC Yellow Belt workshop.">Formación con casos reales de tu planta, incluido el taller DMAIC Yellow Belt.</p>
+        <ul><li data-en="5S, Kaizen, 8D, problem solving">5S, Kaizen, 8D, solución de problemas</li><li>SPC, MSA, Cpk</li><li data-en="Tolerance analysis (TSA)">Análisis de tolerancias (TSA)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MÉTODO ================= -->
+<section class="sec" id="metodo" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Sec 10 · Method">Sec 10 · Método de trabajo</div>
+    <h2 class="rv" data-en="DMAIC, no shortcuts">DMAIC, sin atajos</h2>
+    <p class="sec-sub rv" data-en="Sequence matters: you can't improve what you don't measure, and you can't measure with a system that wasn't validated. The digital twin comes in where it adds the most.">La secuencia importa: no se mejora lo que no se mide, y no se mide con un sistema que no se validó. El gemelo digital entra donde más aporta.</p>
+    <div class="dmaic rv">
+      <div class="phase"><b>D</b><h4 data-en="Define">Definir</h4><p data-en="Project charter, voice of the customer, scope and primary metric. What hurts and how much it costs.">Project charter, voz del cliente, alcance y métrica primaria. Qué duele y cuánto cuesta.</p><span class="twtag" data-en="defines the model scope">define el alcance del modelo</span></div>
+      <div class="phase"><b>M</b><h4 data-en="Measure">Medir</h4><p data-en="MSA first. Baseline with reliable data: Cp/Cpk, DPMO, process map.">MSA primero. Línea base con datos confiables: Cp/Cpk, DPMO, mapa de proceso.</p><span class="twtag" data-en="validated data = twin foundation">datos validados = base del gemelo</span></div>
+      <div class="phase"><b>A</b><h4 data-en="Analyze">Analizar</h4><p data-en="Hypotheses, statistical tests, DOE. The data points to the root cause.">Hipótesis, pruebas estadísticas, DOE. Los datos señalan la causa raíz.</p><span class="twtag" data-en="critical-factor model">modelo de factores críticos</span></div>
+      <div class="phase"><b>I</b><h4 data-en="Improve">Mejorar</h4><p data-en="Solutions statistically validated before rolling out at volume.">Soluciones validadas estadísticamente antes de implementar en volumen.</p><span class="twtag" data-en="virtual experiments and what-if">experimentos virtuales y what-if</span></div>
+      <div class="phase"><b>C</b><h4 data-en="Control">Controlar</h4><p data-en="SPC, control plan, poka-yoke and handover to the process owner.">SPC, plan de control, poka-yoke y transferencia al dueño del proceso.</p><span class="twtag" data-en="continuous recalibration">recalibración continua</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Sec 11 · Tools">Sec 11 · Herramientas</div>
+    <h2 class="rv" data-en="Technical stack">Stack técnico</h2>
+    <div class="stack-cols">
+      <div class="stack-col rv"><h4 data-en="Statistics & Quality">Estadística & Calidad</h4><div class="chips"><span class="chip hot">DOE</span><span class="chip hot">SPC</span><span class="chip hot">MSA / Gauge R&R</span><span class="chip">ANOVA</span><span class="chip" data-en="Regression">Regresión</span><span class="chip" data-en="Hypothesis testing">Pruebas de hipótesis</span><span class="chip">FMEA</span><span class="chip">PPAP / APQP</span><span class="chip">8D</span><span class="chip">Minitab</span></div></div>
+      <div class="stack-col rv"><h4 data-en="Twins & Simulation">Gemelos & Simulación</h4><div class="chips"><span class="chip tw" data-en="Process digital twin">Gemelo digital de proceso</span><span class="chip tw" data-en="What-if simulation">Simulación what-if</span><span class="chip tw" data-en="Predictive models">Modelos predictivos</span><span class="chip" data-en="Multi-Y optimization">Optimización multi-Y</span><span class="chip" data-en="Data calibration">Calibración con datos</span></div></div>
+      <div class="stack-col rv"><h4 data-en="Data & Automation">Datos & Automatización</h4><div class="chips"><span class="chip hot">Python</span><span class="chip hot">Looker Studio</span><span class="chip">Pandas</span><span class="chip" data-en="Advanced Excel">Excel avanzado</span><span class="chip">Google Sheets</span><span class="chip">Dashboards</span><span class="chip" data-en="Automated reports">Reportes automáticos</span></div></div>
+      <div class="stack-col rv"><h4 data-en="Design & Manufacturing">Diseño & Manufactura</h4><div class="chips"><span class="chip hot">Tolerance Stack-Up</span><span class="chip">CETOL</span><span class="chip">Inventor</span><span class="chip">Fusion 360</span><span class="chip">GD&T</span><span class="chip">5S / Kaizen</span><span class="chip">LPA</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERIES ================= -->
+<section class="sec series">
+  <div class="wrap series-grid">
+    <div>
+      <div class="eyebrow rv" data-en="Sec 12 · Technical content">Sec 12 · Contenido técnico</div>
+      <h2 class="rv">Black Belt Series</h2>
+      <p class="sec-sub rv" style="margin-bottom:18px" data-en="Illustrated technical content on Six Sigma tools on LinkedIn — real formulas, real charts and zero calendar motivation. Knowledge that isn't shared rusts.">Contenido técnico ilustrado sobre herramientas Six Sigma en LinkedIn — con fórmulas reales, gráficas reales y cero motivación de calendario. El conocimiento que no se comparte, se oxida.</p>
+      <a href="https://www.linkedin.com/in/genet-campos-11a57727b" target="_blank" rel="noopener" class="btn btn-ghost rv"><span data-en="Follow the series ↗">Seguir la serie ↗</span></a>
+    </div>
+    <div class="series-card rv">
+      <div class="vol" data-en="Black Belt Series · Periodic publication">Black Belt Series · Publicación periódica</div>
+      <h3 data-en="SPC, MSA, DOE and tolerance analysis — explained like on the floor, not like in the textbook.">SPC, MSA, DOE y análisis de tolerancias — explicados como en el piso, no como en el libro.</h3>
+      <p data-en="Technical sketchnotes with the formulas, the decision rules and the mistakes nobody tells you about until they cost you a rejected container.">Sketchnotes técnicos con las fórmulas, las reglas de decisión y los errores que nadie te cuenta hasta que te cuestan un contenedor rechazado.</p>
+      <div class="series-topics"><span class="chip">Vol. 01 · SPC</span><span class="chip hot">Vol. 02 · MSA / Gauge R&R</span><span class="chip" data-en="Next · DOE">Próximo · DOE</span><span class="chip tw" data-en="Next · Digital twins">Próximo · Gemelos digitales</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="philo">
+  <div class="philo-inner rv">
+    <blockquote data-en="&quot;The impediment to action advances action. <span>What stands in the way becomes the way.</span>&quot;">"El impedimento a la acción impulsa la acción. <span>Lo que se interpone en el camino, se convierte en el camino.</span>"</blockquote>
+    <cite data-en="— Marcus Aurelius">— Marco Aurelio</cite>
+    <p class="note" data-en="I work with a Stoic conviction: a process's problems aren't obstacles to the work — they are the work. Every defect is information; every failure, a hypothesis to test.">Trabajo con una convicción estoica: los problemas de un proceso no son obstáculos para el trabajo — son el trabajo. Cada defecto es información; cada falla, una hipótesis por probar.</p>
+  </div>
+</section>
+
+<!-- ================= PERFIL ================= -->
+<section class="sec" id="perfil">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Sec 13 · Profile">Sec 13 · Perfil</div>
+    <h2 class="rv" data-en="Who is behind the numbers">Quién está detrás de los números</h2>
+    <div class="about-grid">
+      <div class="about-facts rv">
+        <div class="fact"><small data-en="Name">Nombre</small><b>Genet A. Campos Martínez</b></div>
+        <div class="fact"><small data-en="Certification">Certificación</small><b>Six Sigma Black Belt</b></div>
+        <div class="fact"><small data-en="In progress">En proceso</small><b>Master Black Belt</b></div>
+        <div class="fact"><small data-en="New line">Nueva línea</small><b data-en="Process digital twins">Gemelos digitales de proceso</b></div>
+        <div class="fact"><small data-en="Based in">Base</small><b>Saltillo / Ramos Arizpe, Coah.</b></div>
+        <div class="fact"><small data-en="Industries">Industrias</small><b data-en="Automotive · Home appliances">Automotriz · Electrodomésticos</b></div>
+        <div class="fact"><small data-en="OEMs served">OEMs atendidos</small><b>Honda · Toyota · GM · Ford · Tesla · Rivian · Kia</b></div>
+        <div class="fact"><small data-en="Languages">Idiomas</small><b data-en="Native Spanish · Technical English">Español nativo · Inglés técnico</b></div>
+        <div class="fact"><small data-en="Format">Modalidad</small><b data-en="On site · Remote">Presencial en planta · Remoto</b></div>
+      </div>
+      <div class="about-text rv">
+        <p data-en="My career started on the production floor, not in a boardroom. Five years in premium refrigeration quality at <strong>Whirlpool Ramos Arizpe</strong> — CUDA and ZEUS platforms — taught me that manufacturing problems are solved with method: a validated measurement system, a well-designed experiment and the discipline to close the loop with a control plan.">Mi carrera empezó en el piso de producción, no en una sala de juntas. Cinco años en calidad de refrigeración premium en <strong>Whirlpool Ramos Arizpe</strong> — plataformas CUDA y ZEUS — me enseñaron que los problemas de manufactura se resuelven con método: un sistema de medición validado, un experimento bien diseñado y la disciplina de cerrar el ciclo con un plan de control.</p>
+        <p data-en="Then I moved to automotive interiors at <strong>DAIMAY</strong>, where I serve projects for <strong>Honda, Toyota, GM, Ford, Tesla, Rivian and Kia</strong> and where I <strong>built the regional continuous-improvement function from scratch</strong>: project governance, team training and audit digitalization across a multi-plant network.">Después salté a interiores automotrices en <strong>DAIMAY</strong>, donde atiendo proyectos para <strong>Honda, Toyota, GM, Ford, Tesla, Rivian y Kia</strong> y donde <strong>construí la función regional de mejora continua desde cero</strong>: gobernanza de proyectos, formación de equipos y digitalización de auditorías en una red multi-planta.</p>
+        <p data-en="Today I'm preparing my <strong>Master Black Belt</strong> certification and taking the method a step further: <strong>process digital twins</strong> that let you test improvements in the model before risking them on the line. I also designed an immersive DMAIC Yellow Belt workshop to train the teams that sustain improvement.">Hoy preparo mi certificación como <strong>Master Black Belt</strong> y estoy llevando el método un paso más allá: <strong>gemelos digitales de proceso</strong> que permiten probar mejoras en el modelo antes de arriesgarlas en la línea. También diseñé un taller inmersivo de DMAIC Yellow Belt para formar a los equipos que sostienen la mejora.</p>
+        <p data-en="I put this experience at the service of plants that need corporate-level results <strong>without carrying an additional payroll</strong>.">Pongo esta experiencia al servicio de plantas que necesitan resultados de nivel corporativo <strong>sin cargar una nómina adicional</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<footer id="contacto">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="eyebrow" data-en="Sec 14 · Contact">Sec 14 · Contacto</div>
+        <h2 data-en="Is your process<br>out of control?">¿Tu proceso está<br>fuera de control?</h2>
+        <p style="color:#b7bcc4;max-width:470px;margin-top:8px" data-en="Free first diagnostic conversation: we review your problem, the quality of your data and whether it makes sense to start with a Six Sigma project, a workshop or a digital twin pilot. No commitment.">Primera conversación de diagnóstico sin costo: revisamos tu problema, la calidad de tus datos y si tiene sentido empezar con un proyecto Six Sigma, un taller o un piloto de gemelo digital. Sin compromiso.</p>
+      </div>
+      <div class="foot-links">
+        <a class="foot-link" href="mailto:genetcamps@gmail.com">genetcamps@gmail.com<span>Email</span></a>
+        <a class="foot-link" href="https://www.linkedin.com/in/genet-campos-11a57727b" target="_blank" rel="noopener">linkedin.com/in/genet-campos<span>LinkedIn ↗</span></a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-en="© 2026 Campos Twin Consulting · Continuous Improvement · Six Sigma · Digital Twins">© 2026 Campos Twin Consulting · Mejora Continua · Six Sigma · Gemelos Digitales</span>
+      <span data-en="σ — Made in Coahuila, Mexico">σ — Hecho en Coahuila, México</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ i18n ============ */
+let LANG='es';
+const JS_TXT={
+  es:{base:'Baseline',scn:'Escenario',scrap:'Scrap',cpk:'Cpk',thr:'Piezas/h',mean:'Media',stA:['Material','Inyección','Enfriado','Ensamble','Inspección'],ucl:'LSC',lcl:'LIC',doc:'Doc'},
+  en:{base:'Baseline',scn:'Scenario',scrap:'Scrap',cpk:'Cpk',thr:'Parts/h',mean:'Mean',stA:['Material','Molding','Cooling','Assembly','Inspection'],ucl:'UCL',lcl:'LCL',doc:'Doc'}
+};
+function L(){return JS_TXT[LANG]}
+function setLang(l){
+  LANG=l; document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    if(!el.hasAttribute('data-es')) el.setAttribute('data-es',el.innerHTML);
+    el.innerHTML = l==='en' ? el.getAttribute('data-en') : el.getAttribute('data-es');
+  });
+  document.title = l==='en' ? 'Campos Twin Consulting — Continuous Improvement, Six Sigma & Digital Twins' : 'Campos Twin Consulting — Mejora Continua, Six Sigma & Gemelos Digitales';
+  document.getElementById('bES').classList.toggle('on',l==='es');
+  document.getElementById('bEN').classList.toggle('on',l==='en');
+  try{localStorage.setItem('lang',l)}catch(e){}
+  if(window.refresh) refresh();
+}
+document.getElementById('bES').onclick=()=>setLang('es');
+document.getElementById('bEN').onclick=()=>setLang('en');
+
+/* ============ reveal + progress ============ */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const prog=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============ hero network ============ */
+(function(){
+  const c=document.getElementById('net'),x=c.getContext('2d');let W,H,P=[];
+  function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;P=Array.from({length:Math.min(60,Math.floor(W/22))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))}
+  size();addEventListener('resize',size);
+  function draw(){
+    x.clearRect(0,0,W,H);
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1});
+    for(let i=0;i<P.length;i++){for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<130){x.strokeStyle='rgba(47,212,230,'+(0.22*(1-d/130))+')';x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
+      x.fillStyle='rgba(47,212,230,.7)';x.fillRect(P[i].x-1,P[i].y-1,2,2)}
+    if(!reduce)requestAnimationFrame(draw)
+  }
+  draw();
+})();
+
+/* ============ twin demo ============ */
+(function(){
+  const $=id=>document.getElementById(id);
+  const LSL=97,USL=103,BASE={T:228,P:104,C:26};
+  function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return s*y}
+  const cdf=z=>.5*(1+erf(z/Math.SQRT2));
+  function model(T,P,C){
+    const dT=(T-210)/15,dP=(P-90)/15,fast=Math.max(0,(32-C)/8);
+    const mean=100+.8*dT+.6*dP-.5*fast;
+    const sd=.55+.12*dT*dT+.10*dP*dP+.25*fast;
+    const pOK=cdf((USL-mean)/sd)-cdf((LSL-mean)/sd);
+    return {mean,sd,scrap:(1-pOK)*100,cpk:Math.min(USL-mean,mean-LSL)/(3*sd),thr:3600/C*4*pOK};
+  }
+  const S={T:210,P:90,C:32};
+  const sT=$('sT'),sP=$('sP'),sC=$('sC');
+  const bBase=model(BASE.T,BASE.P,BASE.C);
+
+  function dpr(c,h){const r=devicePixelRatio||1,w=c.clientWidth;c.width=w*r;c.height=h*r;c.style.height=h+'px';const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);return {g,w,h}}
+
+  /* KPIs + compare */
+  function fmt(v,d){return v.toFixed(d)}
+  function setKpi(id,did,val,txt,base,lowerBetter){
+    $(id).textContent=txt;
+    const diff=val-base,good=lowerBetter?diff<0:diff>0;
+    const el=$(did);el.textContent=(diff>=0?'▲ ':'▼ ')+(Math.abs(diff)<1000?fmt(Math.abs(diff),Math.abs(diff)<10?2:0):Math.round(Math.abs(diff)))+' vs base';
+    el.className=Math.abs(diff)<0.005?'':(good?'good':'bad');
+  }
+  function updatePresets(){
+    $('pBase').classList.toggle('on',S.T==BASE.T&&S.P==BASE.P&&S.C==BASE.C);
+    $('pOpt').classList.toggle('on',S.T==210&&S.P==90&&S.C==32);
+    $('pFast').classList.toggle('on',S.T==236&&S.P==112&&S.C==23);
+  }
+  let m=model(S.T,S.P,S.C);
+  function cmpRows(){
+    const rows=[
+      [L().scrap,bBase.scrap,m.scrap,12,'%',2],
+      [L().cpk,bBase.cpk,m.cpk,2.2,'',2],
+      [L().thr,bBase.thr,m.thr,700,'',0]
+    ];
+    $('cmpRows').innerHTML=rows.map(r=>{
+      const mx=r[3];const b=Math.min(100,r[1]/mx*100),s=Math.min(100,r[2]/mx*100);
+      return `<div class="cmp-row"><span>${r[0]}</span><div class="bars2"><div class="bar"><i style="width:${b}%"></i></div><div class="bar"><i class="s" style="width:${s}%"></i></div></div><span style="text-align:right;color:var(--cyan)">${r[2].toFixed(r[5])}${r[4]}</span></div>`}).join('');
+  }
+  function recalc(){
+    m=model(S.T,S.P,S.C);
+    $('vT').textContent=S.T+' °C';$('vP').textContent=S.P+' bar';$('vC').textContent=S.C+' s';
+    setKpi('kS','dS',m.scrap,fmt(m.scrap,2)+'%',bBase.scrap,true);
+    setKpi('kC','dC',m.cpk,fmt(m.cpk,2),bBase.cpk,false);
+    setKpi('kH','dH',m.thr,Math.round(m.thr),bBase.thr,false);
+    setKpi('kM','dM',m.mean,fmt(m.mean,2),100,true);
+    cmpRows();updatePresets();drawMap();
+  }
+  function set(T,P,C){S.T=T;S.P=P;S.C=C;sT.value=T;sP.value=P;sC.value=C;recalc();resetSpc()}
+  $('pBase').onclick=()=>set(BASE.T,BASE.P,BASE.C);
+  $('pOpt').onclick=()=>set(210,90,32);
+  $('pFast').onclick=()=>set(236,112,23);
+  [sT,sP,sC].forEach(s=>s.addEventListener('input',()=>{S.T=+sT.value;S.P=+sP.value;S.C=+sC.value;recalc()}));
+
+  /* Heatmap */
+  const cMap=$('cMap');let mapInfo;
+  function ramp(v){ // cpk -> color
+    const stops=[[0,[58,10,16]],[.5,[122,40,30]],[1,[150,110,20]],[1.33,[20,110,125]],[2,[200,248,252]]];
+    for(let i=1;i<stops.length;i++){if(v<=stops[i][0]){const a=stops[i-1],b=stops[i],t=(v-a[0])/(b[0]-a[0]);return a[1].map((c,k)=>Math.round(c+(b[1][k]-c)*t))}}
+    return stops[stops.length-1][1];
+  }
+  function drawMap(){
+    const {g,w,h}=dpr(cMap,200);mapInfo={w,h};
+    const n=44,cw=w/n,ch=h/n;
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+      const T=180+60*i/(n-1),P=60+60*(1-j/(n-1)),v=Math.max(0,model(T,P,S.C).cpk);
+      const c=ramp(v);g.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;g.fillRect(i*cw,j*ch,cw+.6,ch+.6);
+    }
+    // cpk=1.33 contour approx: mark cells near 1.33
+    g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;
+    for(let i=0;i<n-1;i++)for(let j=0;j<n-1;j++){
+      const f=(a,b)=>model(180+60*a/(n-1),60+60*(1-b/(n-1)),S.C).cpk>=1.33;
+      if(f(i,j)!==f(i+1,j)){g.beginPath();g.moveTo((i+1)*cw,j*ch);g.lineTo((i+1)*cw,(j+1)*ch);g.stroke()}
+      if(f(i,j)!==f(i,j+1)){g.beginPath();g.moveTo(i*cw,(j+1)*ch);g.lineTo((i+1)*cw,(j+1)*ch);g.stroke()}
+    }
+    const px=(S.T-180)/60*w,py=(1-(S.P-60)/60)*h,bx=(BASE.T-180)/60*w,by=(1-(BASE.P-60)/60)*h;
+    g.fillStyle='#fff';g.strokeStyle='#fff';g.lineWidth=1.5;
+    g.beginPath();g.arc(bx,by,4,0,7);g.strokeStyle='#e8192c';g.lineWidth=2;g.stroke();
+    g.strokeStyle='#fff';g.beginPath();g.moveTo(px-9,py);g.lineTo(px+9,py);g.moveTo(px,py-9);g.lineTo(px,py+9);g.stroke();
+    g.beginPath();g.arc(px,py,5,0,7);g.fillStyle='#0a0b0e';g.fill();g.stroke();
+    g.font='9px IBM Plex Mono, monospace';g.fillStyle='rgba(255,255,255,.8)';g.fillText('Temp →',w-48,h-5);g.save();g.translate(11,h-40);g.rotate(-Math.PI/2);g.fillText('Presión →'.replace('Presión',LANG==='en'?'Pressure':'Presión'),0,0);g.restore();
+    g.fillStyle='#e8192c';g.fillText('● base',bx+8,by+3);
+    g.fillStyle='rgba(255,255,255,.8)';g.textAlign='right';g.fillText('— Cpk≥1.33',w-6,12);g.textAlign='left';
+  }
+  function mapClick(e){const r=cMap.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    S.T=Math.round(180+60*Math.max(0,Math.min(1,x)));S.P=Math.round(60+60*(1-Math.max(0,Math.min(1,y))));sT.value=S.T;sP.value=S.P;recalc()}
+  let drag=false;cMap.addEventListener('mousedown',e=>{drag=true;mapClick(e)});addEventListener('mouseup',()=>drag=false);cMap.addEventListener('mousemove',e=>{if(drag)mapClick(e)});
+  cMap.addEventListener('touchstart',e=>{mapClick(e.touches[0])},{passive:true});cMap.addEventListener('touchmove',e=>{mapClick(e.touches[0])},{passive:true});
+
+  /* SPC */
+  const cSpc=$('cSpc');let pts=[];const N=40,CL=100,SIG0=.55,LIM=3*SIG0/Math.sqrt(5);
+  function gauss(){return Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random())}
+  function resetSpc(){pts=[]}
+  function pushPt(){pts.push(m.mean+gauss()*m.sd/Math.sqrt(5));if(pts.length>N)pts.shift()}
+  function drawSpc(){
+    const {g,w,h}=dpr(cSpc,200);const pad=34,y0=14,y1=h-12;
+    const lo=98.0,hi=102.4;const Y=v=>y1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(y1-y0);
+    g.fillStyle='rgba(61,220,151,.05)';g.fillRect(pad,Y(CL+LIM),w-pad-8,Y(CL-LIM)-Y(CL+LIM));
+    [[CL+LIM,'#e8192c',L().ucl],[CL,'#8d939c','X̄'],[CL-LIM,'#e8192c',L().lcl]].forEach(([v,c,t])=>{g.strokeStyle=c;g.setLineDash(c==='#8d939c'?[2,4]:[6,4]);g.beginPath();g.moveTo(pad,Y(v));g.lineTo(w-8,Y(v));g.stroke();g.setLineDash([]);g.fillStyle=c;g.font='9px IBM Plex Mono, monospace';g.fillText(t,4,Y(v)+3)});
+    let out=0;const step=(w-pad-14)/(N-1);
+    g.strokeStyle='#d7dae0';g.lineWidth=1.4;g.beginPath();pts.forEach((v,i)=>{const x=pad+i*step,y=Y(v);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+    pts.forEach((v,i)=>{const bad=v>CL+LIM||v<CL-LIM;if(bad&&i>pts.length-12)out++;g.fillStyle=bad?'#e8192c':'#2fd4e6';g.beginPath();g.arc(pad+i*step,Y(v),bad?4:2.6,0,7);g.fill()});
+    $('alarm').classList.toggle('on',out>=2);
+  }
+  setInterval(()=>{if(document.hidden)return;pushPt();drawSpc()},reduce?1200:380);
+  for(let i=0;i<N;i++)pushPt();
+
+  /* Line sim */
+  const cLine=$('cLine');let parts=[],tSpawn=0,ok=0,nok=0,last=performance.now();
+  function drawLine(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    const {g,w,h}=dpr(cLine,150);
+    const n=5,bw=Math.max(58,Math.min(92,(w-60)/n-14)),sx=bw/2+8,gap=(w-sx*2)/(n-1),by=h/2-6;
+    // belt
+    g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=1;g.beginPath();g.moveTo(10,by+34);g.lineTo(w-10,by+34);g.moveTo(10,by+40);g.lineTo(w-10,by+40);g.stroke();
+    const names=L().stA;
+    for(let i=0;i<n;i++){
+      const x=sx+i*gap-bw/2;
+      g.fillStyle='rgba(47,212,230,.07)';g.strokeStyle=i==4?'rgba(61,220,151,.7)':'rgba(47,212,230,.55)';g.lineWidth=1.2;
+      g.fillRect(x,by-34,bw,52);g.strokeRect(x,by-34,bw,52);
+      g.fillStyle='#2fd4e6';g.font='9.5px IBM Plex Mono, monospace';g.textAlign='center';g.fillText(names[i].toUpperCase(),x+bw/2,by-18);
+      // state lamp
+      const warn=(i==1&&(S.T>230||S.T<190))||(i==2&&S.C<25)||(i==4&&m.scrap>2);
+      g.fillStyle=warn?'#e8192c':'#3ddc97';g.beginPath();g.arc(x+bw-8,by-27,2.8,0,7);g.fill();
+      g.fillStyle='rgba(255,255,255,.55)';g.font='9px IBM Plex Mono, monospace';
+      const sub=['—',S.T+'°C·'+S.P+'b',S.C+' s','—','Cpk '+m.cpk.toFixed(2)][i];g.fillText(sub,x+bw/2,by+4);
+    }
+    g.textAlign='left';
+    // spawn
+    tSpawn+=dt;const iv=S.C/38;
+    while(tSpawn>iv){tSpawn-=iv;parts.push({x:10,bad:Math.random()*100<m.scrap})}
+    const speed=(w-60)/6;
+    parts.forEach(p=>p.x+=speed*dt);
+    parts=parts.filter(p=>{
+      const endX=sx+4*gap;
+      if(p.x>=endX&&!p.judged){p.judged=true;p.flash=1;p.bad?nok++:ok++}
+      if(p.flash>0)p.flash-=dt*1.2;
+      if(p.judged&&p.bad&&p.x>endX+gap*.4)return p.x<w+20&&(p.fall=(p.fall||0)+dt*60)<30;
+      return p.x<w+20});
+    parts.forEach(p=>{
+      const y=by+28+(p.fall||0);
+      g.fillStyle=p.judged?(p.bad?'#e8192c':'#3ddc97'):'#d7dae0';
+      g.fillRect(p.x-5,y-8,10,8);
+      if(p.flash>0){g.strokeStyle=p.bad?'rgba(232,25,44,'+p.flash+')':'rgba(61,220,151,'+p.flash+')';g.strokeRect(p.x-9,y-12,18,16)}
+    });
+    $('cOK').textContent='OK '+ok;$('cNOK').textContent='NOK '+nok;
+    if(!reduce)requestAnimationFrame(drawLine);
+  }
+  requestAnimationFrame(t=>{last=t;drawLine(t)});
+
+  window.refresh=()=>{cmpRows();drawMap();drawSpc()};
+  addEventListener('resize',()=>{drawMap();drawSpc()});
+  recalc();
+
+  /* ROI */
+  const rS=$('rS'),rP=$('rP');
+  function roi(){$('rPv').textContent=rP.value+'%';$('rOut').textContent='$'+Math.round((+rS.value||0)*rP.value/100).toLocaleString('en-US')}
+  rS.addEventListener('input',roi);rP.addEventListener('input',roi);roi();
+})();
+
+
+/* ============ Network twin (anonymized) ============ */
+(function(){
+  const $=id=>document.getElementById(id);
+  const NS='http://www.w3.org/2000/svg';
+  const TX={es:{fpy:'FPY',act:'Acciones abiertas',util:'Utilización',otd:'Entrega a tiempo',top:'Acciones prioritarias',
+      a:['Contención de defecto en línea 2','Re-balanceo de estación cuello','Cierre de auditoría LPA'],plant:'Planta',zones:['Recepción','Moldeo 1','Moldeo 2','Moldeo 3','Ensamble 1','Ensamble 2','Inspección','Embarque'],
+      vs:['Material','Moldeo','Enfriado','Ensamble','Inspección','Embarque'],ct:'C/T',wip:'WIP',bn:'cuello'},
+    en:{fpy:'FPY',act:'Open actions',util:'Utilization',otd:'On-time delivery',top:'Priority actions',
+      a:['Defect containment on line 2','Rebalance bottleneck station','Close LPA audit'],plant:'Plant',zones:['Receiving','Molding 1','Molding 2','Molding 3','Assembly 1','Assembly 2','Inspection','Shipping'],
+      vs:['Material','Molding','Cooling','Assembly','Inspection','Shipping'],ct:'C/T',wip:'WIP',bn:'bottleneck'}};
+  const T=()=>TX[LANG];
+  const NODES=[
+    {n:'A',x:110,y:210,fpy:.97,act:3,util:.72,otd:.96,s:[1,1,1,1,1]},
+    {n:'B',x:260,y:110,fpy:.93,act:7,util:.88,otd:.91,s:[1,0,1,1,1]},
+    {n:'C',x:400,y:250,fpy:.89,act:12,util:.95,otd:.84,s:[1,0,0,1,1]},
+    {n:'D',x:550,y:120,fpy:.96,act:4,util:.64,otd:.97,s:[1,1,1,1,1]},
+    {n:'E',x:665,y:270,fpy:.94,act:6,util:.81,otd:.93,s:[1,1,1,0,1]}];
+  const LINKS=[[0,1],[1,2],[1,3],[2,3],[3,4],[2,4]];
+  let layer='flow',view='net',sel=1,zsel=null;
+  const svg=$('redSvg'),side=$('redSide'),tip=$('redTip');
+  const col=v=>v>.66?'#e8192c':v>.4?'#f5c451':'#3ddc97'; // v = badness 0..1
+  const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+  const txt=(x,y,s,a)=>{const e=el('text',Object.assign({x,y,'font-size':10,fill:'#c3c7cd'},a||{}));e.textContent=s;return e};
+
+  function netColor(n){
+    if(layer==='quality')return col((1-n.fpy)*8);
+    if(layer==='actions')return col(n.act/14);
+    if(layer==='cap')return col((n.util-.55)/.45);
+    return '#2fd4e6';
+  }
+  function drawNet(){
+    svg.innerHTML='';
+    // grid backdrop
+    for(let i=0;i<=760;i+=40)el('line',{x1:i,y1:0,x2:i,y2:380,stroke:'rgba(255,255,255,.04)'});
+    for(let j=0;j<=380;j+=40)el('line',{x1:0,y1:j,x2:760,y2:j,stroke:'rgba(255,255,255,.04)'});
+    // topo contour hint
+    el('path',{d:'M0 330 C140 290 220 350 360 320 S600 280 760 330',fill:'none',stroke:'rgba(47,212,230,.10)'});
+    el('path',{d:'M0 350 C160 315 250 372 380 345 S620 305 760 352',fill:'none',stroke:'rgba(47,212,230,.07)'});
+    LINKS.forEach(([a,b])=>{
+      const A=NODES[a],B=NODES[b];
+      const l=el('line',{x1:A.x,y1:A.y,x2:B.x,y2:B.y,stroke:layer==='flow'?'#2fd4e6':'rgba(255,255,255,.18)','stroke-width':layer==='flow'?1.6:1});
+      if(layer==='flow'){l.setAttribute('stroke-dasharray','5 6');l.setAttribute('class','flow')}
+    });
+    NODES.forEach((n,i)=>{
+      const g=el('g',{style:'cursor:pointer'});
+      const c=netColor(n);
+      el('circle',{cx:n.x,cy:n.y,r:i===sel?34:30,fill:'none',stroke:i===sel?'#fff':'rgba(255,255,255,.2)','stroke-dasharray':i===sel?'0':'2 4'},g);
+      if(layer==='cap'){ // arc
+        const r=24,a=2*Math.PI*n.util,x2=n.x+r*Math.sin(a),y2=n.y-r*Math.cos(a);
+        el('circle',{cx:n.x,cy:n.y,r:24,fill:'rgba(255,255,255,.04)',stroke:'rgba(255,255,255,.12)','stroke-width':5},g);
+        el('path',{d:`M${n.x} ${n.y-24} A24 24 0 ${a>Math.PI?1:0} 1 ${x2} ${y2}`,fill:'none',stroke:c,'stroke-width':5},g);
+      }else el('circle',{cx:n.x,cy:n.y,r:22,fill:c,'fill-opacity':.2,stroke:c,'stroke-width':2},g);
+      const lb=txt(n.x,n.y+4,n.n,{'text-anchor':'middle','font-size':13,fill:'#fff','font-weight':600});g.appendChild(lb);
+      if(layer==='actions'){el('circle',{cx:n.x+20,cy:n.y-20,r:10,fill:c},g);txt(n.x+20,n.y-16.5,n.act,{'text-anchor':'middle',fill:'#0a0b0e','font-size':10,'font-weight':600}).parentNode===null||g.appendChild(svg.lastChild)}
+      txt(n.x,n.y+52,T().plant+' '+n.n,{'text-anchor':'middle',fill:'#aeb4bd'});
+      // SQDCP squares
+      'SQDCP'.split('').forEach((ch,k)=>{const x=n.x-30+k*12.5;el('rect',{x,y:n.y+58,width:10,height:10,fill:n.s[k]?'#3ddc97':'#e8192c','fill-opacity':.85},g)});
+      g.addEventListener('click',()=>{sel=i;drawNet();drawSide()});
+      g.addEventListener('mousemove',e=>showTip(e,T().plant+' '+n.n+' · FPY '+(n.fpy*100).toFixed(0)+'%'));g.addEventListener('mouseleave',()=>tip.style.display='none');
+    });
+    txt(14,368,{es:'Norte →',en:'North →'}[LANG],{fill:'#5b6470'});
+  }
+  function showTip(e,t){const r=$('redMap').getBoundingClientRect();tip.textContent=t;tip.style.display='block';tip.style.left=(e.clientX-r.left+12)+'px';tip.style.top=(e.clientY-r.top+12)+'px'}
+
+  /* plant layout */
+  const ZONES=[[30,30,110,90],[160,30,150,90],[330,30,150,90],[500,30,150,90],[30,150,170,90],[220,150,170,90],[410,150,110,90],[540,150,110,90]];
+  const ZV=[.2,.35,.7,.45,.55,.85,.3,.25]; // badness
+  function zcol(i){const b=ZV[i];return layer==='quality'?col(b*.9):layer==='actions'?col(((b*7+i)%10)/10):layer==='cap'?col(b):'#2fd4e6'}
+  function drawPlant(){
+    svg.innerHTML='';
+    for(let i=0;i<=760;i+=40)el('line',{x1:i,y1:0,x2:i,y2:380,stroke:'rgba(255,255,255,.04)'});
+    for(let j=0;j<=380;j+=40)el('line',{x1:0,y1:j,x2:760,y2:j,stroke:'rgba(255,255,255,.04)'});
+    el('rect',{x:15,y:15,width:650,height:240,fill:'none',stroke:'rgba(255,255,255,.3)','stroke-width':1.5});
+    ZONES.forEach(([x,y,w,h],i)=>{
+      const c=zcol(i),g=el('g',{style:'cursor:pointer'});
+      el('rect',{x,y,width:w,height:h,fill:c,'fill-opacity':layer==='flow'?.06:.22,stroke:i===zsel?'#fff':c,'stroke-width':i===zsel?2:1.2},g);
+      const e=txt(x+8,y+16,T().zones[i].toUpperCase(),{'font-size':9.5,fill:'#e9eaec'});g.appendChild(e);
+      if(layer!=='flow'){const v=Math.round((1-ZV[i])*100);g.appendChild(txt(x+8,y+h-10,(layer==='cap'?'util ':layer==='quality'?'FPY ':'')+(layer==='actions'?Math.round(ZV[i]*8+1):v+'%'),{'font-size':11,fill:'#fff','font-weight':600}))}
+      g.addEventListener('click',()=>{zsel=i;drawPlant();drawSide()});
+      g.addEventListener('mousemove',e=>showTip(e,T().zones[i]));g.addEventListener('mouseleave',()=>tip.style.display='none');
+    });
+    if(layer==='flow'){ // material path
+      const pts=[[85,75],[235,75],[405,75],[575,75],[575,195],[305,195],[85,195],[465,195],[595,195]];
+      const d='M85 75 L235 75 L405 75 L575 75 L575 130 L305 130 L305 195 L465 195 L595 195';
+      el('path',{d,fill:'none',stroke:'#2fd4e6','stroke-width':1.6,'stroke-dasharray':'5 6',class:'flow'});
+    }
+    txt(30,280,{es:'Layout genérico ilustrativo — no corresponde a ninguna planta real',en:'Generic illustrative layout — does not correspond to any real plant'}[LANG],{fill:'#5b6470'});
+    // VSM
+    const cts=[8,30,22,28,12,6],wip=[400,120,60,90,30,0];
+    $('vsm').innerHTML=T().vs.map((n,i)=>`<div class="vb ${i===1?'bn':''}"><b>${n.toUpperCase()}</b><span>${T().ct} ${cts[i]} s</span><span>${T().wip} ${wip[i]}</span>${i===1?'<span style="color:var(--red)">▲ '+T().bn+'</span>':''}</div>`).join('');
+  }
+  function drawSide(){
+    if(view==='net'){
+      const n=NODES[sel];
+      side.innerHTML=`<span class="sub">${T().plant} ${n.n}</span><h4>${T().plant} ${n.n}</h4>
+      <div class="sqdcp">${'SQDCP'.split('').map((c,k)=>`<i style="background:${n.s[k]?'#3ddc97':'#e8192c'}">${c}</i>`).join('')}</div>
+      <div class="rs-row"><span>${T().fpy}</span><b>${(n.fpy*100).toFixed(1)}%</b></div>
+      <div class="rs-row"><span>${T().util}</span><b>${(n.util*100).toFixed(0)}%</b></div>
+      <div class="rs-row"><span>${T().otd}</span><b>${(n.otd*100).toFixed(0)}%</b></div>
+      <div class="rs-row"><span>${T().act}</span><b>${n.act}</b></div>
+      <div class="act"><b style="color:#fff;font-weight:500">${T().top}</b>${T().a.map(x=>'<div>'+x+'</div>').join('')}</div>`;
+    }else{
+      const i=zsel==null?5:zsel,b=ZV[i];
+      side.innerHTML=`<span class="sub">${T().plant} B · ${T().zones[i]}</span><h4>${T().zones[i]}</h4>
+      <div class="rs-row"><span>${T().fpy}</span><b>${((1-b*.12)*100).toFixed(1)}%</b></div>
+      <div class="rs-row"><span>${T().util}</span><b>${((1-b)*100).toFixed(0)}%</b></div>
+      <div class="rs-row"><span>${T().act}</span><b>${Math.round(b*8+1)}</b></div>
+      <div class="act"><b style="color:#fff;font-weight:500">${T().top}</b>${T().a.slice(0,2).map(x=>'<div>'+x+'</div>').join('')}</div>`;
+    }
+  }
+  function render(){tip.style.display='none';$('vsm').style.display=view==='plant'?'flex':'none';view==='net'?drawNet():drawPlant();drawSide()}
+  function setLayer(l,id){layer=l;['lyFlow','lyQual','lyAct','lyCap'].forEach(b=>$(b).classList.toggle('on',b===id));render()}
+  $('lyFlow').onclick=()=>setLayer('flow','lyFlow');$('lyQual').onclick=()=>setLayer('quality','lyQual');$('lyAct').onclick=()=>setLayer('actions','lyAct');$('lyCap').onclick=()=>setLayer('cap','lyCap');
+  $('tvNet').onclick=()=>{view='net';$('tvNet').classList.add('on');$('tvPlant').classList.remove('on');render()};
+  $('tvPlant').onclick=()=>{view='plant';$('tvPlant').classList.add('on');$('tvNet').classList.remove('on');render()};
+  const prev=window.refresh;window.refresh=()=>{prev&&prev();render()};
+  render();
+})();
+
+
+/* lightbox */
+(function(){const lb=document.getElementById('lb'),im=lb.querySelector('img');
+document.querySelectorAll('.gb').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')})})();
+
+/* ============ init language ============ */
+(function(){let l='es';try{l=localStorage.getItem('lang')||((navigator.language||'es').toLowerCase().startsWith('en')?'en':'es')}catch(e){}if(l==='en')setLang('en')})();
+</script>
+</body>
+</html>
