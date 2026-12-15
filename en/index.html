@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campos Twin Consulting — Six Sigma · Process Digital Twins</title>
+<meta name="description" content="Independent consulting in Continuous Improvement, Lean Six Sigma and process digital twins for automotive and appliance manufacturing. Black Belt · Master Black Belt in progress. Saltillo, Coahuila, Mexico.">
+<meta property="og:title" content="Campos Twin Consulting — Processes under control">
+<meta property="og:description" content="Six Sigma on the shop floor + process digital twins. Decide in the model before touching the plant.">
+<meta property="og:image" content="../img/red-planta.jpg">
+<meta name="theme-color" content="#07080b">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://genetcamps.github.io/Camps/en/">
+<link rel="alternate" hreflang="es" href="https://genetcamps.github.io/Camps/">
+<link rel="alternate" hreflang="en" href="https://genetcamps.github.io/Camps/en/">
+<link rel="alternate" hreflang="x-default" href="https://genetcamps.github.io/Camps/">
+<link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Campos Twin Consulting","description":"Continuous Improvement, Six Sigma and process digital twins for manufacturing.","areaServed":"MX","address":{"@type":"PostalAddress","addressLocality":"Saltillo","addressRegion":"Coahuila","addressCountry":"MX"},"founder":{"@type":"Person","name":"Genet A. Campos Martínez","jobTitle":"Lean Six Sigma Black Belt"}}
+</script>
+<style>
+:root{
+  --bg:#07080b; --bg-2:#0c0e13; --bg-3:#12151c; --panel:rgba(255,255,255,.035); --panel-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --tx:#eef0f3; --tx-2:#b4bac4; --tx-3:#7d8592;
+  --red:#ff2d40; --red-2:#e8192c; --red-g:rgba(255,45,64,.22);
+  --cyan:#35e0f0; --cyan-2:#14b3c4; --cyan-g:rgba(53,224,240,.2);
+  --amber:#ffc857; --ok:#3ee6a0;
+  --paper:#f3f2ee; --ink:#0b0c0f;
+  --sans:'Inter Tight',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:18px; --r-sm:10px;
+  --wrap:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--red);color:#fff}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+.serif{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em}
+.red{color:var(--red)} .cy{color:var(--cyan)}
+
+/* grain + grid backdrop */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%)}
+main,header,footer{position:relative;z-index:1}
+header{z-index:100}
+
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--red),var(--cyan));z-index:200;box-shadow:0 0 12px var(--cyan)}
+
+/* ===== NAV ===== */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),1280px);z-index:100;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 12px 10px 16px;
+  background:rgba(12,14,19,.62);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid var(--line);border-radius:16px;transition:background .3s,border-color .3s}
+.nav.scrolled{background:rgba(9,10,14,.86);border-color:var(--line-2)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:34px;height:34px;border-radius:8px}
+.brand b{font-weight:700;letter-spacing:.08em;font-size:14.5px;line-height:1.1;display:block}
+.brand b i{font-style:normal;color:var(--red)}
+.brand small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--tx-3);text-transform:uppercase}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav ul a{font-size:13.5px;color:var(--tx-2);padding:8px 12px;border-radius:9px;transition:.2s}
+.nav ul a:hover,.nav ul a.active{color:#fff;background:var(--panel-2)}
+.nav-r{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;padding:13px 22px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .25s,background .2s,border-color .2s;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 30px -8px var(--red-g),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-red:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(255,45,64,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-ghost{border-color:var(--line-2);background:var(--panel)}
+.btn-ghost:hover{border-color:var(--cyan);background:rgba(53,224,240,.06);transform:translateY(-2px)}
+.btn-sm{padding:9px 16px;font-size:13px;border-radius:10px}
+.lang{display:inline-flex;border:1px solid var(--line-2);border-radius:10px;padding:3px;gap:2px}
+.lang a{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;padding:7px 10px;border-radius:7px;color:var(--tx-3);transition:.2s;min-width:36px;text-align:center}
+.lang a:hover{color:#fff}
+.lang a.on{background:var(--panel-2);color:#fff}
+.burger{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel);cursor:pointer;place-items:center}
+.burger span{display:block;width:16px;height:1.5px;background:#fff;box-shadow:0 5px 0 #fff,0 -5px 0 #fff}
+@media(max-width:1100px){.nav ul{display:none}.burger{display:grid}}
+@media(max-width:560px){.nav .btn-red{display:none}}
+.drawer{position:fixed;inset:0;z-index:150;background:rgba(7,8,11,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:40px;gap:6px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
+.drawer.open{opacity:1;visibility:visible;pointer-events:auto}
+.drawer a{font-size:34px;font-weight:600;letter-spacing:-.02em;padding:4px 0;color:var(--tx-2)}
+.drawer a:hover{color:#fff}
+.drawer .x{position:absolute;top:24px;right:24px;background:none;border:1px solid var(--line-2);border-radius:10px;width:44px;height:44px;cursor:pointer;font-size:20px}
+
+/* ===== COMMON ===== */
+section{position:relative}
+.sec{padding:130px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx-3);margin-bottom:22px}
+.eyebrow b{color:var(--red);font-weight:500}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.6}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.02}
+h2{font-size:clamp(38px,5.4vw,72px);margin-bottom:22px}
+h2 .serif,h1 .serif{font-weight:400;letter-spacing:-.015em}
+.sub{font-size:18.5px;color:var(--tx-2);max-width:640px;line-height:1.6}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:64px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden}
+.tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--tx-2)}
+.tag.cy{border-color:rgba(53,224,240,.4);color:var(--cyan);background:rgba(53,224,240,.06)}
+.tag.rd{border-color:rgba(255,45,64,.45);color:#ff6b78;background:rgba(255,45,64,.07)}
+.tag.ok{border-color:rgba(62,230,160,.4);color:var(--ok);background:rgba(62,230,160,.06)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 currentColor}70%,100%{box-shadow:0 0 0 7px transparent}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+.light{background:var(--paper);color:var(--ink)}
+.light .sub{color:#4b5059}
+.light .eyebrow{color:#6b717b}
+.light .card{background:#fff;border-color:#e3e2dc}
+
+/* ===== HERO ===== */
+.hero{min-height:min(100vh,980px);padding:128px 0 64px;display:flex;align-items:center;overflow:hidden}
+.hero::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-300px;background:radial-gradient(circle,rgba(53,224,240,.16),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:700px;height:700px;left:-320px;bottom:-360px;background:radial-gradient(circle,rgba(255,45,64,.16),transparent 62%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center;position:relative;z-index:1}
+@media(max-width:1020px){.hero-grid{grid-template-columns:1fr}}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+h1{font-size:clamp(46px,5.7vw,86px);letter-spacing:-.045em;line-height:.95;margin-bottom:26px}
+h1 .serif{color:var(--cyan)}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.08em;background:var(--red);transform-origin:left;transform:scaleX(0);animation:draw 1.1s 1s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes draw{to{transform:scaleX(1)}}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--tx-2);max-width:560px;margin-bottom:38px}
+.lead strong{color:#fff;font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:28px;margin-top:38px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero-meta div{font-size:13px;color:var(--tx-3)}
+.hero-meta b{display:block;color:#fff;font-size:15px;font-weight:600}
+
+/* control room card */
+.cr{border-radius:22px;padding:1px;background:linear-gradient(160deg,rgba(53,224,240,.5),rgba(255,255,255,.06) 40%,rgba(255,45,64,.35));box-shadow:0 50px 120px -30px rgba(0,0,0,.8),0 0 80px -20px var(--cyan-g)}
+.cr-in{background:linear-gradient(180deg,#0f1218,#0a0c10);border-radius:21px;overflow:hidden}
+.cr-bar{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--tx-3);letter-spacing:.06em}
+.cr-bar .l{display:flex;gap:7px}
+.cr-bar .l i{width:9px;height:9px;border-radius:50%;background:#2a2f39}
+.cr-bar .l i:first-child{background:var(--red)}
+.cr-sync{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:18px 18px 6px}
+.cr-node{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.cr-node small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--tx-3);text-transform:uppercase}
+.cr-node b{display:block;font-size:15px;font-weight:600;margin-top:2px}
+.cr-node.tw{border-color:rgba(53,224,240,.35);background:rgba(53,224,240,.05)}
+.cr-node.tw b{color:var(--cyan)}
+.cr-arrow{font-family:var(--mono);font-size:11px;color:var(--cyan);text-align:center;letter-spacing:.1em}
+.cr-arrow svg{display:block;margin:0 auto 4px}
+.cr-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 18px}
+.cr-k{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cr-k small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--tx-3);text-transform:uppercase}
+.cr-k b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.cr-k em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ok)}
+.cr-chart{margin:4px 18px 18px;border:1px solid var(--line);border-radius:12px;padding:10px 12px 6px}
+.cr-chart .h{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--tx-3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+#heroChart{width:100%;height:130px;display:block}
+.float-chip{position:absolute;font-family:var(--mono);font-size:11px;padding:9px 13px;border-radius:12px;background:rgba(12,14,19,.9);border:1px solid var(--line-2);backdrop-filter:blur(8px);box-shadow:0 20px 40px -10px rgba(0,0,0,.6);animation:bob 6s ease-in-out infinite}
+.float-chip b{color:var(--ok);font-size:16px;font-family:var(--sans);display:block}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.hero-visual{position:relative}@media(max-width:1020px){.float-chip{display:none}}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;overflow:hidden;background:var(--bg-2)}
+.mq-label{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--tx-3);text-transform:uppercase;margin-bottom:18px}
+.mq{display:flex;gap:70px;width:max-content;animation:mq 38s linear infinite}
+.mq span{font-size:clamp(22px,2.6vw,34px);font-weight:700;letter-spacing:.04em;color:#6f7783;text-transform:uppercase;transition:color .3s}
+.mq span:hover{color:#fff}
+.mq span.k{font-family:var(--serif);font-style:italic;text-transform:none;font-weight:400;color:#3a404b;letter-spacing:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marquee:hover .mq{animation-play-state:paused}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:46px 30px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-size:clamp(44px,5vw,68px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.stat b sup{font-size:.45em;color:var(--red);vertical-align:top;margin-left:2px}
+.stat p{color:var(--tx-3);font-size:14px;margin-top:10px;max-width:220px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:none}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ===== SERVICES (bento) ===== */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.svc{padding:30px;transition:border-color .3s,transform .3s;min-height:250px;display:flex;flex-direction:column}
+.svc:hover{border-color:var(--line-2);transform:translateY(-4px)}
+.svc::after{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%),rgba(53,224,240,.09),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
+.svc:hover::after{opacity:1}
+.svc .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line);margin-bottom:auto}
+.svc .ic svg{width:22px;height:22px;stroke:var(--tx);fill:none;stroke-width:1.6}
+.svc h3{font-size:22px;margin:26px 0 10px;letter-spacing:-.02em}
+.svc p{color:var(--tx-2);font-size:15px}
+.svc .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:auto}
+.svc .code{font-family:var(--mono);font-size:11px;color:var(--tx-3);letter-spacing:.1em}
+.s-a{grid-column:span 4;grid-row:span 2;min-height:520px;background:radial-gradient(120% 90% at 100% 0%,rgba(53,224,240,.14),transparent 50%),linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01))}
+.s-a h3{font-size:clamp(30px,3.4vw,46px);max-width:520px}
+.s-a p{font-size:17px;max-width:500px}
+.s-a .ic{border-color:rgba(53,224,240,.4)}
+.s-a .ic svg{stroke:var(--cyan)}
+.s-b{grid-column:span 2}
+.s-c{grid-column:span 2}
+.s-d{grid-column:span 3}
+.s-e{grid-column:span 3}
+.s-f{grid-column:span 2}
+.s-g{grid-column:span 2}
+.s-h{grid-column:span 2}
+.s-i{grid-column:span 6;min-height:0;flex-direction:row;align-items:center;gap:30px;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(90deg,rgba(255,45,64,.1),rgba(255,255,255,.02) 60%)}
+.s-i h3{margin:0 0 6px}
+.mini-viz{margin-top:30px;display:flex;align-items:flex-end;gap:5px;height:90px}
+.mini-viz i{flex:1;background:linear-gradient(180deg,var(--cyan),rgba(53,224,240,.1));border-radius:4px 4px 0 0;opacity:.85;animation:grow 2.6s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+.mini-viz i{transform-origin:bottom}
+@media(max-width:980px){.bento{grid-template-columns:repeat(2,1fr)}.bento>*{grid-column:span 1!important;grid-row:auto!important;min-height:220px}.s-a,.s-i{grid-column:span 2!important}}
+@media(max-width:620px){.bento{grid-template-columns:1fr}.bento>*{grid-column:span 1!important}}
+
+/* ===== TWIN ===== */
+.twin-show{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-bottom:20px}
+@media(max-width:980px){.twin-show{grid-template-columns:1fr}}
+.shot{border-radius:var(--r);overflow:hidden;position:relative;border:1px solid var(--line);min-height:380px;background:#111}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);filter:saturate(.85) contrast(1.05)}
+.shot:hover img{transform:scale(1.04)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,8,11,.92))}
+.shot .cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:2}
+.shot .cap b{font-size:22px;letter-spacing:-.02em;display:block}
+.shot .cap span{font-size:14px;color:var(--tx-2)}
+.shot .hud{position:absolute;top:18px;left:18px;z-index:2;display:flex;gap:8px}
+.shot .scan{position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(180deg,transparent,rgba(53,224,240,.18),transparent);z-index:1;animation:scanl 5s linear infinite}
+@keyframes scanl{to{top:110%}}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.levels{grid-template-columns:1fr}}
+.lvl{padding:30px}
+.lvl .n{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}
+.lvl h3{font-size:30px;margin:10px 0 10px}
+.lvl h3 .serif{color:var(--tx-2)}
+.lvl p{color:var(--tx-2);font-size:15px;margin-bottom:18px}
+.lvl ul{list-style:none}
+.lvl li{font-size:14px;color:var(--tx-2);padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.lvl li::before{content:"↳";color:var(--cyan);font-family:var(--mono)}
+.meter{display:flex;gap:5px;margin-top:22px}
+.meter i{flex:1;height:4px;border-radius:4px;background:var(--line-2)}
+.meter i.on{background:var(--cyan);box-shadow:0 0 10px var(--cyan-g)}
+.usecases{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;align-items:center}
+.usecases .tag{font-size:11.5px;padding:8px 14px}
+
+/* ===== DEMO ===== */
+.demo{background:linear-gradient(180deg,var(--bg),#090b10)}
+.win{border-radius:22px;border:1px solid var(--line-2);background:#0b0d12;overflow:hidden;box-shadow:0 60px 140px -40px rgba(0,0,0,.9),0 0 0 1px rgba(53,224,240,.06),0 0 120px -40px var(--cyan-g)}
+.win-bar{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:#0e1117}
+.win-bar .dots{display:flex;gap:7px}.win-bar .dots i{width:10px;height:10px;border-radius:50%;background:#2a2f39}
+.win-bar .dots i:nth-child(1){background:#ff5f57}.win-bar .dots i:nth-child(2){background:#febc2e}.win-bar .dots i:nth-child(3){background:#28c840}
+.win-url{flex:1;font-family:var(--mono);font-size:11.5px;color:var(--tx-3);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:6px 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dash{display:grid;grid-template-columns:300px 1fr}
+@media(max-width:1000px){.dash{grid-template-columns:1fr}}
+.ctrl{padding:24px;border-right:1px solid var(--line);background:rgba(0,0,0,.25)}
+@media(max-width:1000px){.ctrl{border-right:none;border-bottom:1px solid var(--line)}}
+.ctrl h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--tx-3);text-transform:uppercase;margin-bottom:12px;font-weight:500}
+.seg{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.seg button{text-align:left;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13.5px;color:var(--tx-2);transition:.2s;display:flex;justify-content:space-between;align-items:center}
+.seg button small{font-family:var(--mono);font-size:11px;color:var(--tx-3)}
+.seg button:hover{border-color:var(--line-2);color:#fff}
+.seg button.on{border-color:rgba(53,224,240,.5);background:rgba(53,224,240,.08);color:#fff}
+.sl{margin-bottom:22px}
+.sl label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--tx-2);margin-bottom:10px}
+.sl label b{font-family:var(--mono);color:var(--cyan);font-weight:500;font-size:13px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--cyan) var(--p,50%),rgba(255,255,255,.12) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--cyan);box-shadow:0 0 0 4px rgba(53,224,240,.15)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--cyan)}
+.disc{font-size:11.5px;color:var(--tx-3);line-height:1.55;border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+.panel{padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.02)}
+.kpi small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--tx-3);text-transform:uppercase;display:block}
+.kpi b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--tx-3)}
+.kpi em.good{color:var(--ok)}.kpi em.bad{color:var(--red)}
+.box{border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);min-width:0}
+.box-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--tx-3);text-transform:uppercase}
+.alarm{color:var(--red);opacity:0;transition:.2s;font-weight:600}
+.alarm.on{opacity:1;animation:blink 1s infinite}
+.okk{color:var(--ok)}
+@keyframes blink{50%{opacity:.35}}
+canvas.ch{width:100%;display:block}#xbar{height:220px}#hist{height:170px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.cmp{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.cmp-row{display:grid;grid-template-columns:110px 1fr 70px;gap:12px;align-items:center;font-size:12.5px;color:var(--tx-2)}
+.cmp-row span:last-child{font-family:var(--mono);text-align:right;color:#fff}
+.bars{display:flex;flex-direction:column;gap:4px}
+.bars i{display:block;height:6px;border-radius:6px;background:#3a404b;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.bars i.s{background:var(--cyan)}
+.legend{display:flex;gap:16px;font-family:var(--mono);font-size:11px;color:var(--tx-3)}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:#3a404b}
+.legend span.s::before{background:var(--cyan)}
+
+/* ===== NETWORK ===== */
+.net-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.net-tabs button{padding:10px 18px;border-radius:999px;border:1px solid var(--line-2);background:transparent;cursor:pointer;font-size:14px;color:var(--tx-2);transition:.2s}
+.net-tabs button.on{background:#fff;color:#000;border-color:#fff}
+.net-view{border-radius:22px;overflow:hidden;border:1px solid var(--line-2);position:relative;aspect-ratio:16/7;background:#0b0d11}
+.net-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s,transform 1.2s;transform:scale(1.03)}
+.net-view img.on{opacity:1;transform:none}
+.net-view .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,11,.85),transparent 55%);pointer-events:none}
+.net-view .info{position:absolute;left:34px;bottom:34px;max-width:420px;z-index:2}
+.net-view .info b{font-size:30px;letter-spacing:-.02em;display:block;margin:10px 0 6px;line-height:1.1}
+.net-view .info p{color:var(--tx-2);font-size:15px}
+.sqdcp{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.sqdcp div{border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left}
+.sqdcp b{font-size:34px;font-weight:700;letter-spacing:-.04em;display:block;line-height:1}
+.sqdcp small{color:var(--tx-3);font-size:13px}
+@media(max-width:800px){.sqdcp{grid-template-columns:repeat(2,1fr)}.net-view{aspect-ratio:4/3}}
+
+/* ===== METHOD ===== */
+.arch{display:grid;grid-template-columns:repeat(6,1fr);gap:0;counter-reset:a;margin-bottom:70px}
+.arch div{padding:26px 22px 26px 0;border-top:1px solid var(--line-2);position:relative}
+.arch div::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+.arch div:last-child::before{background:var(--red);border-color:var(--red)}
+.arch small{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.1em}
+.arch b{display:block;font-size:19px;margin:8px 0 6px;letter-spacing:-.01em}
+.arch p{font-size:13.5px;color:var(--tx-3)}
+@media(max-width:980px){.arch{grid-template-columns:repeat(2,1fr);gap:0 24px}}
+.gantt{padding:30px}
+.gantt-h{display:grid;grid-template-columns:200px repeat(13,1fr);font-family:var(--mono);font-size:11px;color:var(--tx-3);margin-bottom:12px}
+.gantt-h span{text-align:center}
+.g-row{display:grid;grid-template-columns:200px repeat(13,1fr);align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.g-row b{font-size:14.5px;font-weight:500}
+.g-row b small{display:block;color:var(--tx-3);font-weight:400;font-size:12px}
+.g-bar{height:30px;border-radius:8px;display:flex;align-items:center;padding:0 12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;white-space:nowrap;overflow:hidden}
+@media(max-width:760px){.gantt-h,.g-row{grid-template-columns:110px repeat(13,1fr)}.g-bar{font-size:0;padding:0}}
+
+/* ===== ROI ===== */
+.roi{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:900px){.roi{grid-template-columns:1fr}}
+.roi-in{padding:42px}
+.roi-in + .roi-in{border-left:1px solid #e3e2dc;background:#fafaf7}
+@media(max-width:900px){.roi-in + .roi-in{border-left:none;border-top:1px solid #e3e2dc}}
+.light input[type=range]{background:linear-gradient(90deg,var(--red-2) var(--p,50%),#ddd var(--p,50%))}
+.light input[type=range]::-webkit-slider-thumb{border-color:var(--red-2);box-shadow:0 0 0 4px rgba(232,25,44,.12)}
+.field{margin-bottom:28px}
+.field label{display:flex;justify-content:space-between;font-weight:500;margin-bottom:10px}
+.field label b{font-family:var(--mono);color:var(--red-2)}
+.field input[type=number]{width:100%;font:600 28px var(--sans);letter-spacing:-.02em;padding:14px 16px;border:1px solid #d9d8d2;border-radius:12px;background:#fff;color:var(--ink)}
+.big-n{font-size:clamp(56px,7vw,96px);font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--ink)}
+.big-n small{font-size:.28em;letter-spacing:0;color:#6b717b;font-weight:500}
+.roi-rows{margin-top:30px}
+.roi-rows div{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid #e3e2dc;font-size:15px}
+.roi-rows div b{font-family:var(--mono);font-weight:500}
+
+/* ===== CASES ===== */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{padding:9px 16px;border-radius:999px;border:1px solid #d6d5cf;background:transparent;cursor:pointer;font-size:13.5px;color:#4b5059;transition:.2s}
+.filters button.on,.filters button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:860px){.cases{grid-template-columns:1fr}}
+.case{padding:30px;cursor:pointer;transition:transform .3s,box-shadow .3s,opacity .3s}
+.light .case{border-color:#e3e2dc}
+.case:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.case.hide{display:none}
+.case-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.case-id{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:#6b717b}
+.ctype{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.ctype.p{background:#fff0f1;color:#c8101f}
+.ctype.d{background:#eaf9fb;color:#0b8696}
+.ctype.m{background:#f3eefe;color:#6a3fd1}
+.ctype.s{background:#fff7e3;color:#a26b00}
+.case h3{font-size:25px;letter-spacing:-.025em;line-height:1.15;margin-bottom:8px;color:var(--ink)}
+.case .cl{font-size:14px;color:#6b717b;margin-bottom:18px}
+.case .more{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.case.open .more{max-height:300px}
+.case .more p{font-size:15px;color:#3a3f47;padding-bottom:16px}
+.case .tools{display:flex;flex-wrap:wrap;gap:6px}
+.case .tools span{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:6px;background:#f1f0ec;color:#4b5059}
+.case .exp{margin-top:20px;font-size:13px;font-weight:600;color:var(--ink);display:flex;gap:6px;align-items:center}
+.case .exp i{font-style:normal;transition:transform .3s}
+.case.open .exp i{transform:rotate(45deg)}
+.kappa{display:flex;gap:16px;margin-bottom:30px;flex-wrap:wrap}
+.kappa div{flex:1;min-width:220px;border-radius:var(--r);padding:26px 28px;background:var(--ink);color:#fff}
+.kappa b{font-size:48px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.kappa b span{color:var(--cyan);font-family:var(--serif);font-style:italic;font-weight:400}
+.kappa p{color:#9aa1ab;font-size:14px;margin-top:6px}
+
+/* ===== ACADEMY ===== */
+.acad{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+@media(max-width:980px){.acad{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.feat .card{padding:22px}
+.feat b{display:block;font-size:17px;margin:8px 0 4px}
+.feat p{font-size:14px;color:var(--tx-2)}
+.feat small{font-family:var(--mono);color:var(--red);font-size:11px}
+.agenda{padding:10px 30px}
+.ag{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line);position:relative}
+.ag:first-child{border-top:none}
+.ag time{font-family:var(--mono);font-size:13px;color:var(--cyan)}
+.ag b{font-size:16px;font-weight:600;display:block}
+.ag p{font-size:14px;color:var(--tx-3)}
+.ag.gate time{color:var(--amber)}
+.ag.gate b::after{content:" · Gate";color:var(--amber);font-family:var(--mono);font-size:11px;font-weight:400}
+.belt-tabs{display:inline-flex;flex-wrap:wrap;padding:6px;border:1px solid var(--line-2);border-radius:16px;background:var(--panel);gap:4px;margin-bottom:56px}
+.belt-tabs button{padding:12px 20px;border-radius:11px;border:0;background:transparent;cursor:pointer;font-weight:600;font-size:15.5px;color:var(--tx-2);display:flex;gap:10px;align-items:center;transition:.25s;min-height:48px}
+.belt-tabs button small{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--tx-3)}
+.belt-tabs button i{width:12px;height:12px;border-radius:3px;display:block}
+.belt-tabs button:hover{color:#fff}
+.belt-tabs button.on{background:#fff;color:#000}
+.belt-tabs button.on small{color:#555}
+@media(max-width:620px){.belt-tabs{display:flex;width:100%;flex-wrap:nowrap}.belt-tabs button{flex:1;justify-content:center;padding:12px 10px}.belt-tabs button small,.belt-tabs .tag{display:none}}
+.belt-pane{display:none!important}.belt-pane.on{display:grid!important;animation:fadeUp .5s cubic-bezier(.2,.7,.2,1)}
+#pane-gb.on{display:block!important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pane-h{font-size:clamp(30px,3.4vw,46px);margin-bottom:18px;letter-spacing:-.03em;line-height:1.05}
+.gb-top{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:end;margin-bottom:40px}
+@media(max-width:980px){.gb-top{grid-template-columns:1fr;gap:30px}}
+.gb-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gb-facts div{border:1px solid rgba(62,230,160,.28);background:rgba(62,230,160,.05);border-radius:14px;padding:18px 20px}
+.gb-facts b{display:block;font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--ok)}
+.gb-facts small{color:var(--tx-2);font-size:13.5px}
+.weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:1000px){.weeks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.weeks{grid-template-columns:1fr}}
+.wk{padding:24px 22px;display:flex;flex-direction:column}
+.wk-n{font-family:var(--mono);font-size:11.5px;color:var(--ok);letter-spacing:.1em}
+.wk b{font-size:22px;letter-spacing:-.02em;margin:8px 0 12px;display:block}
+.wk ul{list-style:none;margin-bottom:14px}
+.wk li{font-size:14px;color:var(--tx-2);padding:8px 0;border-top:1px solid var(--line)}
+.wk .tg{margin-top:auto;font-family:var(--mono);font-size:11.5px;color:var(--amber)}
+.mentor{margin-top:22px}
+.mentor-bar{display:flex;gap:4px;height:10px}
+.mentor-bar i{display:block;border-radius:6px;background:linear-gradient(90deg,rgba(62,230,160,.35),var(--ok))}
+.mentor-bar i.m{background:repeating-linear-gradient(90deg,rgba(53,224,240,.55) 0 14px,rgba(53,224,240,.15) 14px 20px)}
+.mentor-lbl{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--tx-3)}
+.mentor-lbl b{color:#fff;font-weight:600}
+.ladder{margin-top:70px;padding:10px 30px 30px;overflow-x:auto}
+.ladder table{width:100%;border-collapse:collapse;min-width:620px}
+.ladder th{text-align:left;padding:20px 16px;font-size:17px;font-weight:600}
+.ladder th i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:9px}
+.ladder td{padding:15px 16px;border-top:1px solid var(--line);font-size:15px;color:var(--tx-2);vertical-align:top}
+.ladder td:first-child{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-3);width:170px;padding-top:18px}
+.ladder-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px;margin-top:6px}
+.ladder-cta p{color:var(--tx-2)}
+.sec.tight{padding-top:56px}
+.demo-hint{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,45,64,.35);background:rgba(255,45,64,.07);font-size:14px;color:#ffc2c8}
+.demo-hint.ok{border-color:rgba(62,230,160,.35);background:rgba(62,230,160,.06);color:#bff5dd}
+.demo-hint button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:13px;min-height:38px}
+
+/* ===== MBB ROUTE ===== */
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+@media(max-width:900px){.route{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.route{grid-template-columns:1fr}}
+.rt{padding:28px;min-height:250px;display:flex;flex-direction:column}
+.rt .num{font-size:64px;font-weight:700;letter-spacing:-.05em;line-height:1;color:rgba(255,255,255,.08)}
+.rt h3{font-size:22px;margin:auto 0 8px}
+.rt p{font-size:14px;color:var(--tx-2);margin-bottom:18px}
+.rt.now{border-color:rgba(255,45,64,.45);background:radial-gradient(100% 80% at 100% 0%,rgba(255,45,64,.16),transparent 60%),var(--panel)}
+.rt.now .num{color:rgba(255,45,64,.35)}
+.rt.tw{border-color:rgba(53,224,240,.4);background:radial-gradient(100% 80% at 100% 0%,rgba(53,224,240,.14),transparent 60%),var(--panel)}
+.rt.tw .num{color:rgba(53,224,240,.3)}
+.track{height:4px;background:var(--line);border-radius:4px;margin:40px 0 0;position:relative;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--ok),var(--red),var(--cyan));transition:width 2s cubic-bezier(.2,.7,.2,1)}
+.track.in i{width:68%}
+
+/* ===== MODES ===== */
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.modes{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.modes{grid-template-columns:1fr}}
+.mode{padding:30px 26px;display:flex;flex-direction:column}
+.mode .L{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:700;background:var(--panel-2);border:1px solid var(--line-2);margin-bottom:26px}
+.mode h3{font-size:23px;margin-bottom:6px}
+.mode .dur{font-family:var(--mono);font-size:12px;color:var(--tx-3);margin-bottom:18px}
+.mode ul{list-style:none;margin-bottom:26px}
+.mode li{font-size:14.5px;color:var(--tx-2);padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.mode li::before{content:"✓";color:var(--ok);font-size:12px;margin-top:2px}
+.mode .btn{margin-top:auto;justify-content:center}
+.mode.hl{border-color:rgba(255,45,64,.5);background:linear-gradient(180deg,rgba(255,45,64,.1),rgba(255,255,255,.02));transform:translateY(-10px)}
+.mode.hl .L{background:var(--red);border-color:var(--red)}
+.mode .rib{position:absolute;top:20px;right:20px}
+
+/* ===== DMAIC + STACK ===== */
+.dmaic{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+@media(max-width:900px){.dmaic{grid-template-columns:1fr}}
+.dm{background:var(--bg);padding:30px 24px;transition:background .3s}
+.dm:hover{background:var(--bg-3)}
+.dm .L{font-size:76px;font-weight:700;letter-spacing:-.06em;line-height:.9;background:linear-gradient(180deg,#fff,rgba(255,255,255,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dm b{display:block;font-size:18px;margin:16px 0 8px}
+.dm p{font-size:14px;color:var(--tx-2)}
+.dm .tw{margin-top:16px;font-size:12.5px;color:var(--cyan);font-family:var(--mono);line-height:1.5}
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+@media(max-width:980px){.stack{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stack{grid-template-columns:1fr}}
+.stack .card{padding:24px}
+.stack h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx-3);font-weight:500;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:6px 11px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);color:var(--tx-2)}
+
+/* ===== SERIES / QUOTE ===== */
+.series{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.series{grid-template-columns:1fr 1fr}}
+.vol{aspect-ratio:3/4;border-radius:var(--r);padding:24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:1px solid var(--line-2)}
+.vol::before{content:attr(data-g);position:absolute;right:-10px;bottom:-40px;font-size:200px;font-weight:700;letter-spacing:-.06em;line-height:1;opacity:.12}
+.vol small{font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+.vol b{font-size:28px;letter-spacing:-.03em;line-height:1.05}
+.vol.v1{background:linear-gradient(160deg,#ff2d40,#8c0a16)}
+.vol.v2{background:linear-gradient(160deg,#1fc4d6,#0a5560)}
+.vol.v3,.vol.v4{background:var(--panel);color:var(--tx-3)}
+.vol.v3 b,.vol.v4 b{color:var(--tx-2)}
+.quote{margin-top:110px;text-align:center;max-width:900px;margin-left:auto;margin-right:auto}
+.quote blockquote{font-family:var(--serif);font-size:clamp(30px,4vw,54px);line-height:1.12;letter-spacing:-.01em}
+.quote cite{display:block;margin-top:22px;font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--tx-3);text-transform:uppercase}
+
+/* ===== PROFILE ===== */
+.prof{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+@media(max-width:980px){.prof{grid-template-columns:1fr;gap:40px}}
+.id-card{border-radius:26px;padding:34px;background:var(--ink);color:#fff;position:relative;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.4)}
+.id-card::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-160px;background:radial-gradient(circle,rgba(53,224,240,.25),transparent 65%)}
+.id-card .avatar{width:120px;height:120px;border-radius:24px;background:linear-gradient(135deg,#1a1e27,#0a0b0e);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;margin-bottom:28px;position:relative}
+.id-card .avatar img{width:70px;height:70px;border-radius:12px}
+.id-card h3{font-size:30px;letter-spacing:-.03em;position:relative}
+.id-card .role{color:#9aa1ab;font-size:15px;margin:4px 0 26px;position:relative}
+.id-row{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px;position:relative}
+.id-row span:first-child{color:#8d939c;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.id-row span:last-child{text-align:right}
+.bio p{font-size:19px;line-height:1.65;color:#3a3f47;margin-bottom:20px}
+.bio p strong{color:var(--ink)}
+.bio .first::first-letter{font-family:var(--serif);font-size:84px;float:left;line-height:.8;margin:8px 12px 0 0;color:var(--red-2)}
+.tl{margin-top:30px;border-left:2px solid #e3e2dc;padding-left:24px}
+.tl div{position:relative;padding:10px 0}
+.tl div::before{content:"";position:absolute;left:-31px;top:17px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.tl div:last-child::before{background:var(--red-2);border-color:var(--red-2)}
+.tl b{display:block;font-size:16px}
+.tl span{font-size:14px;color:#6b717b}
+
+/* ===== FAQ ===== */
+.faq{max-width:900px}
+.faq details{border-top:1px solid var(--line);padding:24px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:20px;font-weight:500;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:300;color:var(--tx-3);transition:transform .3s;line-height:1}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--red)}
+.faq details p{color:var(--tx-2);margin-top:14px;font-size:16px;max-width:760px}
+
+/* ===== CONTACT ===== */
+.contact{padding:140px 0;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 80% 20%,rgba(255,45,64,.18),transparent 60%),radial-gradient(60% 60% at 10% 90%,rgba(53,224,240,.12),transparent 60%);pointer-events:none}
+.ct-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;position:relative}
+@media(max-width:980px){.ct-grid{grid-template-columns:1fr}}
+.ct-grid h2{font-size:clamp(48px,7vw,100px);letter-spacing:-.045em;line-height:.95}
+.channels{display:flex;flex-direction:column;gap:10px;margin-top:40px;max-width:520px}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-radius:14px;border:1px solid var(--line-2);background:var(--panel);transition:.25s}
+.ch:hover{border-color:#fff;background:var(--panel-2);transform:translateX(6px)}
+.ch small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--tx-3);text-transform:uppercase}
+.ch b{font-size:18px;font-weight:500}
+.form{padding:34px;border-radius:22px;background:rgba(12,14,19,.75);border:1px solid var(--line-2);backdrop-filter:blur(10px)}
+.form h3{font-size:24px;margin-bottom:6px}
+.form>p{color:var(--tx-3);font-size:14px;margin-bottom:24px}
+.form label{display:block;font-size:13px;color:var(--tx-2);margin-bottom:7px}
+.form input,.form select,.form textarea{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:#fff;font:15px var(--sans);margin-bottom:16px;transition:border-color .2s}
+.form select option{background:#111}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--cyan)}
+.form textarea{min-height:110px;resize:vertical}
+.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .btn{width:100%;justify-content:center;margin-top:6px}
+
+footer{border-top:1px solid var(--line);padding:50px 0 40px}
+.ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+.ft-big{font-size:clamp(60px,13vw,200px);font-weight:800;letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);margin-bottom:40px;user-select:none}
+.ft small{color:var(--tx-3);font-size:13px}
+.ft nav{display:flex;gap:20px;flex-wrap:wrap}
+.ft nav a{font-size:13px;color:var(--tx-2)}
+.ft nav a:hover{color:#fff}
+
+.wa{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 34px -8px rgba(37,211,102,.6);transition:transform .25s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:28px;height:28px;fill:#fff}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- NAV -->
+<header>
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="#top" class="brand">
+    <img src="../img/logo.svg" alt="">
+    <span><b>CAMPOS<i>_</i>TWIN</b><small>Continuous improvement · Twins</small></span>
+  </a>
+  <ul>
+    <li><a href="#servicios">Services</a></li>
+    <li><a href="#gemelos">Twins</a></li>
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#casos">Cases</a></li>
+    <li><a href="#academia">Academy</a></li>
+    <li><a href="#modalidades">Engagements</a></li>
+    <li><a href="#perfil">About</a></li>
+  </ul>
+  <div class="nav-r">
+    <div class="lang" aria-label="Idioma / Language"><a href="../" lang="es">ES</a><a href="./" class="on" lang="en">EN</a></div>
+    <a href="#contacto" class="btn btn-red btn-sm">Book a diagnostic</a>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span></button>
+  </div>
+</nav>
+<div class="drawer" id="drawer">
+  <button class="x" id="drawerX" aria-label="Close">×</button>
+  <a href="#servicios">Services</a><a href="#gemelos">Digital twins</a><a href="#demo">Live demo</a><a href="#red">Plant network</a><a href="#casos">Case files</a><a href="#academia">Academy</a><a href="#ruta">MBB path</a><a href="#modalidades">Engagements</a><a href="#perfil">About</a><a href="#contacto" style="color:var(--red)">Contact →</a>
+</div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-tags reveal">
+        <span class="tag cy"><span class="dot"></span>Independent consultant · Manufacturing</span>
+        <span class="tag">Lean Six Sigma Black Belt</span>
+        <span class="tag rd">MBB in progress</span>
+      </div>
+      <h1 class="reveal d1">Processes<br>under <span class="u">control.</span><br><span class="serif">Decisions</span><br>in the twin.</h1>
+      <p class="lead reveal d2">I solve <strong>quality and variation</strong> problems with Six Sigma on the shop floor, and model your process in a <strong>digital twin</strong> so you can test changes before touching the plant. Experience at Whirlpool and in automotive interiors for Honda, Toyota, GM, Ford, Tesla, Rivian and Kia.</p>
+      <div class="cta reveal d3">
+        <a href="#demo" class="btn btn-red">Try the live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a href="#contacto" class="btn btn-ghost">Free diagnostic</a>
+      </div>
+      <div class="hero-meta reveal d4">
+        <div><b>Saltillo · Ramos Arizpe</b>Coahuila, Mexico</div>
+        <div><b>On-site or remote</b>Spanish · Technical English</div>
+        <div><b>IATF 16949</b>Core Tools · AIAG</div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal d2">
+      <div class="cr">
+        <div class="cr-in">
+          <div class="cr-bar"><span class="l"><i></i><i></i><i></i></span><span>twin://linea-a/moldeo</span><span class="okk">● SYNC</span></div>
+          <div class="cr-sync">
+            <div class="cr-node"><small>Physical plant</small><b>Line A · Injection</b></div>
+            <div class="cr-arrow"><svg width="54" height="18" viewBox="0 0 54 18" fill="none" stroke="#35e0f0" stroke-width="1.5"><path d="M2 5h48M44 1l6 4-6 4" stroke-dasharray="4 3"><animate attributeName="stroke-dashoffset" from="14" to="0" dur="1s" repeatCount="indefinite"/></path><path d="M52 13H4M10 9l-6 4 6 4" stroke="#ff2d40" stroke-dasharray="4 3"><animate attributeName="stroke-dashoffset" from="0" to="14" dur="1s" repeatCount="indefinite"/></path></svg>live</div>
+            <div class="cr-node tw"><small>Digital twin</small><b>Validated model</b></div>
+          </div>
+          <div class="cr-kpis">
+            <div class="cr-k"><small>Cpk</small><b id="hk1">1.42</b><em>▲ +0.61</em></div>
+            <div class="cr-k"><small>Scrap</small><b id="hk2">1.8%</b><em>▼ −18%</em></div>
+            <div class="cr-k"><small>OEE</small><b id="hk3">84%</b><em>▲ +9 pts</em></div>
+          </div>
+          <div class="cr-chart">
+            <div class="h"><span>X̄ · subgroup n=5</span><span class="okk">In control</span></div>
+            <canvas id="heroChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="float-chip" style="left:-30px;bottom:60px"><span style="color:var(--tx-3)">κ vs reference</span><b>0.935</b></div>
+      <div class="float-chip" style="right:-20px;top:90px;animation-delay:-3s"><span style="color:var(--tx-3)">Est. savings/yr</span><b>$75k USD</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-label="OEMs served">
+  <div class="mq-label">End OEMs served · Shop-floor experience</div>
+  <div class="mq" id="mq">
+    <span>Honda</span><span class="k">✦</span><span>Toyota</span><span class="k">✦</span><span>GM</span><span class="k">✦</span><span>Ford</span><span class="k">✦</span><span>Tesla</span><span class="k">✦</span><span>Rivian</span><span class="k">✦</span><span>Kia</span><span class="k">✦</span><span>Whirlpool</span><span class="k">✦</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="wrap">
+  <div class="stats">
+    <div class="stat reveal"><b><span data-count="6">0</span><sup>+</sup></b><p>years in quality and continuous improvement on the floor</p></div>
+    <div class="stat reveal d1"><b><span data-count="7">0</span></b><p>automotive end OEMs served</p></div>
+    <div class="stat reveal d2"><b>κ <span data-count="0.94" data-dec="2">0</span></b><p>statistical rigor in measurement systems</p></div>
+    <div class="stat reveal d3"><b><span data-count="13">0</span><sup>wk</sup></b><p>from diagnostic to digital twin pilot</p></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="servicios">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow"><b>01</b> Services</div>
+        <h2 class="reveal">What I do<br>for your <span class="serif">plant.</span></h2>
+      </div>
+      <p class="sub reveal d1">From a one-off MSA study to a process digital twin connected to your data. Always with a measurable deliverable and a control plan.</p>
+    </div>
+    <div class="bento">
+      <article class="card svc s-a reveal">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="13" r="6"/><path d="M9 7h11M20 7v0"/><circle cx="20" cy="7" r="1.5" fill="currentColor"/></svg></div><span class="tag cy">New</span></div>
+        <h3>Process digital <span class="serif">twins</span></h3>
+        <p>A living model of your line, fed with your own data. Simulate scenarios, find the optimal operating window and decide with numbers before changing a parameter on the floor.</p>
+        <div class="mini-viz" aria-hidden="true"><i style="height:40%"></i><i style="height:55%;animation-delay:-.3s"></i><i style="height:48%;animation-delay:-.6s"></i><i style="height:70%;animation-delay:-.9s"></i><i style="height:62%;animation-delay:-1.2s"></i><i style="height:85%;animation-delay:-1.5s"></i><i style="height:78%;animation-delay:-1.8s"></i><i style="height:92%;animation-delay:-2.1s"></i><i style="height:88%;animation-delay:-2.4s"></i><i style="height:100%;animation-delay:-.4s"></i><i style="height:94%;animation-delay:-.8s"></i><i style="height:97%;animation-delay:-1.1s"></i></div>
+      </article>
+      <article class="card svc s-b reveal d1">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg></div><span class="code">SVC-02</span></div>
+        <h3>DMAIC projects</h3><p>End-to-end Six Sigma, with a success metric and closure with a control plan.</p>
+      </article>
+      <article class="card svc s-c reveal d2">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="8"/></svg></div><span class="code">SVC-03</span></div>
+        <h3>MSA · Gauge R&amp;R</h3><p>Variables and attributes (Kappa). Make sure your measurement system tells the truth.</p>
+      </article>
+      <article class="card svc s-d reveal">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 18h18" stroke-dasharray="2 2"/><path d="M3 12l3-2 3 3 3-4 3 3 3-1 3 2"/></svg></div><span class="code">SVC-04</span></div>
+        <h3>SPC implementation</h3><p>Control charts, Cp/Cpk and reaction plans operators actually use.</p>
+      </article>
+      <article class="card svc s-e reveal d1">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><span class="code">SVC-05</span></div>
+        <h3>Core Tools &amp; PPAP</h3><p>FMEA, control plans, APQP and IATF 16949, audit-ready.</p>
+      </article>
+      <article class="card svc s-f reveal">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M6 10v5c3 3 9 3 12 0v-5"/></svg></div><span class="tag cy">New</span></div>
+        <h3>Yellow &amp; Green Belt Academy</h3><p>From a one-day workshop in a 3D plant to a Green Belt with a real project.</p>
+      </article>
+      <article class="card svc s-g reveal d1">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div><span class="code">SVC-07</span></div>
+        <h3>Lean · 5S · Kaizen</h3><p>Training and Kaizen events with visible results in weeks.</p>
+      </article>
+      <article class="card svc s-h reveal d2">
+        <div class="top"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M7 13l3-3 2 2 4-4"/></svg></div><span class="code">SVC-08</span></div>
+        <h3>Quality digitalization</h3><p>Python + Looker Studio: Cpk by mold, LPA, 5S and alerts.</p>
+      </article>
+      <article class="card svc s-i reveal">
+        <div style="display:flex;gap:22px;align-items:center"><div class="ic" style="margin:0"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></div><div><h3>Tolerance analysis · Stack-up &amp; CETOL</h3><p>Find the design cause before blaming the process.</p></div></div>
+        <a href="#casos" class="btn btn-ghost btn-sm">See case EXP-01 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TWIN -->
+<section class="sec tight" id="gemelos">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow"><b>02</b> Six Sigma + digital twins</div>
+        <h2 class="reveal">Simulate, validate,<br><span class="serif" style="color:var(--cyan)">then</span> execute.</h2>
+      </div>
+      <p class="sub reveal d1">A process digital twin is a living model of your line fed with real data. It is built in stages, starting with a bounded pilot — without betting the plant.</p>
+    </div>
+    <div class="twin-show">
+      <div class="shot reveal"><div class="scan"></div><img src="../img/red-planta.jpg" alt="3D twin of a full plant" loading="lazy" decoding="async"><div class="hud"><span class="tag cy"><span class="dot"></span>3D twin</span></div><div class="cap"><b>Full plant to scale</b><span>Layout, flows and capacity in a single navigable view.</span></div></div>
+      <div class="shot reveal d1"><img src="../img/red-linea.jpg" alt="Assembly line detail" loading="lazy" decoding="async"><div class="hud"><span class="tag">Line level</span></div><div class="cap"><b>Line detail</b><span>Stations, buffers and bottlenecks.</span></div></div>
+    </div>
+    <div class="levels">
+      <div class="card lvl reveal"><div class="n">Level 01</div><h3>Mirror <span class="serif">· see</span></h3><p>A dashboard of your process’s real state.</p><ul><li>Cpk, scrap and OEE by line or mold</li><li>Automatic SPC alerts</li><li>Python + Looker Studio</li></ul><div class="meter"><i class="on"></i><i></i><i></i></div></div>
+      <div class="card lvl reveal d1"><div class="n">Level 02</div><h3>Model <span class="serif">· understand</span></h3><p>Simulation of the process and its critical variables.</p><ul><li>Flow and bottlenecks</li><li>DOE on critical factors</li><li>What-if validated on the floor</li></ul><div class="meter"><i class="on"></i><i class="on"></i><i></i></div></div>
+      <div class="card lvl reveal d2"><div class="n">Level 03</div><h3>Twin <span class="serif">· anticipate</span></h3><p>Continuous connection to MES and sensors.</p><ul><li>Deviation prediction</li><li>Alerts before the defect</li><li>Simulate → validate → execute loop</li></ul><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    </div>
+    <div class="usecases reveal">
+      <span style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--tx-3);margin-right:8px">USE CASES →</span>
+      <span class="tag">Scrap reduction</span><span class="tag">Line balancing</span><span class="tag">Injection parameters</span><span class="tag">Capacity planning</span><span class="tag">Virtual training</span><span class="tag">Program launches</span>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="sec demo" id="demo">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow"><b>03</b> Live demo</div>
+        <h2 class="reveal">Move the parameters.<br><span class="serif">Watch</span> the process respond.</h2>
+      </div>
+      <p class="sub reveal d1">A fictional molding line with synthetic data. Change temperature, pressure and cycle time: the twin recalculates Cpk, scrap and output in real time.</p>
+    </div>
+    <div class="win reveal">
+      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url">campos-twin.app / line-a / injection-molding / part-25mm</span><span class="tag ok"><span class="dot"></span>Live</span></div>
+      <div class="dash">
+        <aside class="ctrl">
+          <h4>Scenario</h4>
+          <div class="seg" id="presets">
+            <button class="on" data-p="base">Baseline <small>current</small></button>
+            <button data-p="opt">Twin-optimized <small>DOE</small></button>
+            <button data-p="agr">Aggressive <small>short cycle</small></button>
+          </div>
+          <h4>Parameters</h4>
+          <div class="sl"><label>Melt temperature <b id="vT">210 °C</b></label><input type="range" id="sT" min="195" max="235" value="210"></div>
+          <div class="sl"><label>Hold pressure <b id="vP">90 bar</b></label><input type="range" id="sP" min="70" max="115" value="90"></div>
+          <div class="sl"><label>Cycle time <b id="vC">32 s</b></label><input type="range" id="sC" min="20" max="40" value="32"></div>
+          <p class="disc">Synthetic data for illustration only. Nominal part 25.00 mm, tolerance ±0.15 mm, 4-cavity mold.</p>
+        </aside>
+        <div class="panel">
+          <div class="kpis">
+            <div class="kpi"><small>Scrap</small><b id="kS">—</b><em id="dS">vs base</em></div>
+            <div class="kpi"><small>Cpk</small><b id="kC">—</b><em id="dC">vs base</em></div>
+            <div class="kpi"><small>Good parts / h</small><b id="kO">—</b><em id="dO">vs base</em></div>
+            <div class="kpi"><small>Predicted mean</small><b id="kM">—</b><em>mm</em></div>
+          </div>
+          <div class="demo-hint" id="hint" aria-live="polite"><span id="hintT"></span><button type="button" id="hintB">Try the optimized scenario →</button></div>
+          <div class="box">
+            <div class="box-h"><span>X̄ chart · n = 5 · live</span><span><span class="alarm" id="alarm">● OUT OF CONTROL</span><span class="okk" id="inctl">● In control</span></span></div>
+            <canvas class="ch" id="xbar" height="200"></canvas>
+          </div>
+          <div class="two">
+            <div class="box">
+              <div class="box-h"><span>Distribution vs specification</span><span id="ppm">— ppm</span></div>
+              <canvas class="ch" id="hist" height="170"></canvas>
+            </div>
+            <div class="box">
+              <div class="box-h"><span>Scenario vs baseline</span><span class="legend"><span>Baseline</span><span class="s">Current</span></span></div>
+              <div class="cmp" id="cmp"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORK -->
+<section class="sec tight" id="red">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow"><b>04</b> Network twin</div>
+        <h2 class="reveal">From one line to a<br><span class="serif">network</span> of plants.</h2>
+      </div>
+      <p class="sub reveal d1">Layout, flows, SQDCP indicators, VSM and action tracking across several plants in one shared view. Real screenshots, redacted.</p>
+    </div>
+    <div class="net-tabs reveal" id="netTabs">
+      <button class="on" data-i="0">3D plant</button><button data-i="1">Assembly line</button><button data-i="2">Interactive VSM</button>
+    </div>
+    <div class="net-view reveal" id="netView">
+      <img class="on" src="../img/red-planta.jpg" alt="3D plant twin" loading="lazy" decoding="async">
+      <img src="../img/red-linea.jpg" alt="Assembly line detail" loading="lazy" decoding="async">
+      <img src="../img/red-vsm.jpg" alt="Interactive VSM" loading="lazy" decoding="async">
+      <div class="ov"></div>
+      <div class="info"><span class="tag cy" id="netTag"><span class="dot"></span>north-region / plant-01</span><b id="netT">Full plant in 3D</b><p id="netP">Walk the floor, locate constraints and share a single version of the truth with production, quality and logistics.</p></div>
+    </div>
+    <div class="sqdcp">
+      <div class="card reveal"><b style="color:var(--ok)">S</b><small>Safety</small></div>
+      <div class="card reveal d1"><b style="color:var(--red)">Q</b><small>Quality</small></div>
+      <div class="card reveal d2"><b style="color:var(--amber)">D</b><small>Delivery</small></div>
+      <div class="card reveal d3"><b style="color:var(--cyan)">C</b><small>Cost</small></div>
+      <div class="card reveal d4"><b>P</b><small>People</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="sec tight" id="metodo">
+  <div class="wrap">
+    <div class="eyebrow"><b>05</b> How it is built</div>
+    <h2 class="reveal" style="margin-bottom:60px">From your data to a<br>decision <span class="serif">on the floor.</span></h2>
+    <div class="arch">
+      <div class="reveal"><small>01</small><b>Sources</b><p>Sensors, PLC, MES, QMS, inspection, spreadsheets.</p></div>
+      <div class="reveal d1"><small>02</small><b>Data + MSA</b><p>Validate that measurement is reliable.</p></div>
+      <div class="reveal d2"><small>03</small><b>Model</b><p>DOE, regression, flow simulation.</p></div>
+      <div class="reveal d3"><small>04</small><b>Twin</b><p>What-if, multi-Y optimization, prediction.</p></div>
+      <div class="reveal d4"><small>05</small><b>Dashboard</b><p>SPC, KPIs and alerts.</p></div>
+      <div class="reveal d4"><small>06</small><b>Decision</b><p>Pilot, confirmation, control plan.</p></div>
+    </div>
+    <div class="card gantt reveal">
+      <div class="gantt-h"><span style="text-align:left">Phase</span><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span><span>W11</span><span>W12</span><span>W13</span></div>
+      <div class="g-row"><b>Diagnostic<small>Scope and baseline</small></b><div class="g-bar" style="grid-column:2/4;background:rgba(255,255,255,.1)">KICK-OFF</div></div>
+      <div class="g-row"><b>Data &amp; MSA<small>Baseline Cp/Cpk</small></b><div class="g-bar" style="grid-column:4/8;background:rgba(255,200,87,.18);color:var(--amber)">GAUGE R&amp;R · CLEANUP</div></div>
+      <div class="g-row"><b>Model &amp; simulation<small>DOE + what-if</small></b><div class="g-bar" style="grid-column:8/12;background:rgba(53,224,240,.16);color:var(--cyan)">TWIN V1</div></div>
+      <div class="g-row"><b>Pilot &amp; decision<small>Floor confirmation</small></b><div class="g-bar" style="grid-column:12/15;background:rgba(255,45,64,.2);color:#ff6b78">GO / NO-GO</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI -->
+<section class="sec light" id="roi">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow"><b style="color:var(--red-2)">06</b> Return estimator</div>
+        <h2 class="reveal">How much is<br><span class="serif" style="color:var(--red-2)">scrap</span> costing you?</h2>
+      </div>
+      <p class="sub reveal d1">Enter your annual scrap cost and a reduction target. This is an illustrative estimate before pilot cost; the diagnostic grounds it in your data.</p>
+    </div>
+    <div class="card roi reveal">
+      <div class="roi-in">
+        <div class="field"><label for="rCost">Annual scrap cost (USD)</label><input type="number" id="rCost" value="250000" min="0" step="5000"></div>
+        <div class="field"><label>Reduction target <b id="rRedV">30%</b></label><input type="range" id="rRed" min="5" max="70" value="30"></div>
+        <div class="field" style="margin:0"><label>Pilot investment · example (USD) <b id="rInvV">$18,000</b></label><input type="range" id="rInv" min="5000" max="60000" step="1000" value="18000"></div>
+      </div>
+      <div class="roi-in">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#6b717b;text-transform:uppercase;margin-bottom:12px">Estimated savings / year</div>
+        <div class="big-n" id="rOut">$75,000 <small>USD</small></div>
+        <div class="roi-rows">
+          <div><span>Monthly savings</span><b id="rMon">$6,250</b></div>
+          <div><span>Payback</span><b id="rPay">2.9 months</b></div>
+          <div><span>12-month return</span><b id="rRoi" style="color:var(--red-2)">4.2×</b></div>
+        </div>
+        <a href="#contacto" class="btn btn-red" style="margin-top:28px">Validate with my data <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="sec light tight" id="casos">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow"><b style="color:var(--red-2)">07</b> Technical case files</div>
+        <h2 class="reveal">Real problems,<br><span class="serif">classified and closed.</span></h2>
+      </div>
+      <div class="filters reveal d1" id="filters">
+        <button class="on" data-f="all">All</button><button data-f="p">Process</button><button data-f="d">Design</button><button data-f="m">Measurement</button><button data-f="s">Strategy</button>
+      </div>
+    </div>
+    <div class="kappa reveal">
+      <div><b>κ = <span>0.935</span></b><p>Agreement vs reference · machine-vision validation</p></div>
+      <div><b>κ = <span>1.000</span></b><p>Inter-appraiser agreement · 50 parts, 3 appraisers, 3 trials</p></div>
+    </div>
+    <div class="cases" id="cases">
+      <article class="card case" data-t="m"><div class="case-top"><span class="case-id">EXP-04</span><span class="ctype m">Measurement</span></div><h3>End-of-line machine vision validation</h3><div class="cl">Ford · AIAG MSA-4</div><div class="more"><p>Attribute study with 50 parts, 3 appraisers and 3 trials to validate automated inspection against reference, including bias and effectiveness analysis.</p></div><div class="tools"><span>Cohen’s Kappa</span><span>AIAG MSA</span><span>Effectiveness</span><span>Bias</span></div><div class="exp">View details <i>+</i></div></article>
+      <article class="card case" data-t="d"><div class="case-top"><span class="case-id">EXP-01</span><span class="ctype d">Design</span></div><h3>Door bounce on a premium side-by-side refrigerator</h3><div class="cl">Whirlpool Ramos Arizpe · CUDA &amp; ZEUS</div><div class="more"><p>The door was not sealing due to a design tolerance stack-up. The stack-up was modeled in CETOL and worked through with engineering in a workshop to correct the root cause.</p></div><div class="tools"><span>CETOL</span><span>Stack-up</span><span>GD&amp;T</span><span>Workshop</span></div><div class="exp">View details <i>+</i></div></article>
+      <article class="card case" data-t="p"><div class="case-top"><span class="case-id">EXP-02</span><span class="ctype p">Process</span></div><h3>Gasket adhesion defect across 4 lines</h3><div class="cl">Whirlpool · SxS Premium · Black Belt project</div><div class="more"><p>Full DMAIC project: measurement system validation, designed experiments on the adhesion variables, and closure with a control plan on all four lines.</p></div><div class="tools"><span>MSA</span><span>DOE</span><span>Control plan</span></div><div class="exp">View details <i>+</i></div></article>
+      <article class="card case" data-t="p"><div class="case-top"><span class="case-id">EXP-05</span><span class="ctype p">Process</span></div><h3>Rattle noise in a sun visor</h3><div class="cl">DAIMAY Plant 1 · Honda · Interiors</div><div class="more"><p>Blocked DOE with multiple responses to isolate the noise source, with root cause analysis and a formal response to the OEM.</p></div><div class="tools"><span>Blocked DOE</span><span>Multi-Y</span><span>RCA</span><span>OEM response</span></div><div class="exp">View details <i>+</i></div></article>
+      <article class="card case" data-t="p"><div class="case-top"><span class="case-id">EXP-06</span><span class="ctype p">Process</span></div><h3>Visor not holding the closed position</h3><div class="cl">DAIMAY Plant 1 · Honda</div><div class="more"><p>Retention torque and opening condition optimized as simultaneous responses; closed with an 8D and effectiveness verification.</p></div><div class="tools"><span>Blocked DOE</span><span>Multi-Y</span><span>8D</span><span>Verification</span></div><div class="exp">View details <i>+</i></div></article>
+      <article class="card case" data-t="p"><div class="case-top"><span class="case-id">EXP-03</span><span class="ctype p">Process</span></div><h3>Gasket drag friction</h3><div class="cl">Whirlpool · SxS Premium · 1 line</div><div class="more"><p>Comparative analysis and SPC to locate the source of variation and stabilize the process through structured troubleshooting.</p></div><div class="tools"><span>Comparative analysis</span><span>SPC</span><span>Troubleshooting</span></div><div class="exp">View details <i>+</i></div></article>
+      <article class="card case" data-t="p"><div class="case-top"><span class="case-id">EXP-07</span><span class="ctype p">Process</span></div><h3>Coupling failure across platforms</h3><div class="cl">Whirlpool · Cross-platform comparison</div><div class="more"><p>Root cause determined through torque analysis and correlation with the software logic.</p></div><div class="tools"><span>Torque</span><span>Correlation</span><span>RCA</span></div><div class="exp">View details <i>+</i></div></article>
+      <article class="card case" data-t="s"><div class="case-top"><span class="case-id">EXP-08</span><span class="ctype s">Strategy</span></div><h3>Regional continuous improvement function from scratch</h3><div class="cl">DAIMAY · Regional multi-plant network</div><div class="more"><p>Project portfolio governance, 5S and Kaizen rollout, team training and digitized LPA and 5S audits.</p></div><div class="tools"><span>Governance</span><span>5S / Kaizen</span><span>Digital LPA</span><span>Training</span></div><div class="exp">View details <i>+</i></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMY -->
+<section class="sec" id="academia">
+  <div class="wrap">
+    <div class="head-row" style="margin-bottom:40px">
+      <div>
+        <div class="eyebrow"><b>08</b> Academy</div>
+        <h2 class="reveal">Training that<br><span class="serif">closes projects.</span></h2>
+      </div>
+      <p class="sub reveal d1">Two levels, one principle: you learn by solving a real case. Yellow Belt so the whole plant speaks DMAIC; Green Belt so your leaders close projects with validated savings.</p>
+    </div>
+    <div class="belt-tabs reveal" role="tablist" aria-label="Academy programs">
+      <button class="on" role="tab" aria-selected="true" aria-controls="pane-yb" id="tab-yb"><i style="background:var(--amber)"></i>Yellow Belt<small>1 day</small></button>
+      <button role="tab" aria-selected="false" aria-controls="pane-gb" id="tab-gb"><i style="background:var(--ok)"></i>Green Belt<small>5 weeks + project</small><span class="tag ok" style="padding:3px 8px">New</span></button>
+    </div>
+  </div>
+  <div class="wrap acad belt-pane on" id="pane-yb" role="tabpanel" aria-labelledby="tab-yb">
+    <div>
+      <h3 class="pane-h">Yellow Belt DMAIC.<br><span class="serif">Learn by solving</span> a case.</h3>
+      <p class="sub reveal d1">One day, ~7 hours, case DP-220. Your teams walk a virtual 3D plant, interview, measure and close with a real A3.</p>
+      <div class="feat">
+        <div class="card reveal"><small>01</small><b>Virtual 3D plant</b><p>Walkable gemba with voiced interviews in Spanish. Nothing to install.</p></div>
+        <div class="card reveal d1"><small>02</small><b>Complete kit</b><p>Facilitator guide, workbook, cards, A3 posters and videos.</p></div>
+        <div class="card reveal d2"><small>03</small><b>Real measurement</b><p>PRE/POST test, certificate and a 30/60/90 commitment.</p></div>
+        <div class="card reveal d3"><small>04</small><b>Tailored</b><p>Adaptable to your own plant’s data.</p></div>
+      </div>
+    </div>
+    <div class="card agenda reveal d1">
+      <div class="ag"><time>0:00</time><div><b>Opening and containment</b><p>Case framing · PRE test</p></div></div>
+      <div class="ag"><time>0:35</time><div><b>Kickoff meeting</b><p>Facts vs opinions</p></div></div>
+      <div class="ag"><time>0:50</time><div><b>Virtual gemba</b><p>Interviews · 1x1 sheets</p></div></div>
+      <div class="ag gate"><time>1:35</time><div><b>Does the area control the cause?</b><p>Scope decision</p></div></div>
+      <div class="ag"><time>2:00</time><div><b>Define and Measure</b><p>Problem, metric, baseline</p></div></div>
+      <div class="ag"><time>4:00</time><div><b>Analyze</b><p>Pareto · Ishikawa · 5 Whys</p></div></div>
+      <div class="ag"><time>5:30</time><div><b>Improve and Control</b><p>Actions and control plan</p></div></div>
+      <div class="ag"><time>6:40</time><div><b>Close</b><p>A3 · POST test · 30/60/90 commitment</p></div></div>
+    </div>
+  </div>
+
+  <div class="wrap belt-pane" id="pane-gb" role="tabpanel" aria-labelledby="tab-gb">
+    <div class="gb-top">
+      <div>
+        <h3 class="pane-h">Green Belt Six Sigma.<br><span class="serif">A real project,</span> closed with savings.</h3>
+        <p class="sub">Five in-person modules — one per DMAIC phase — and 1:1 mentoring until a project from your plant is closed. The certificate is awarded for a closed project, not just a passed exam.</p>
+      </div>
+      <div class="gb-facts">
+        <div><b>40 h</b><small>5 DMAIC modules</small></div>
+        <div><b>1:1</b><small>Project mentoring</small></div>
+        <div><b>3</b><small>Formal tollgates</small></div>
+        <div><b>$</b><small>Validated savings</small></div>
+      </div>
+    </div>
+    <div class="weeks">
+      <div class="card wk reveal"><span class="wk-n">W1 · D</span><b>Define</b><ul><li>Project charter</li><li>SIPOC · VOC → CTQ</li><li>Metric and expected savings</li></ul><span class="tg">◆ Tollgate D</span></div>
+      <div class="card wk reveal d1"><span class="wk-n">W2 · M</span><b>Measure</b><ul><li>MSA: GR&amp;R and Kappa</li><li>Capability Cp / Cpk</li><li>Statistical baseline</li></ul></div>
+      <div class="card wk reveal d2"><span class="wk-n">W3 · A</span><b>Analyze</b><ul><li>Hypothesis testing</li><li>ANOVA · regression</li><li>Data-driven root cause</li></ul><span class="tg">◆ Tollgate A</span></div>
+      <div class="card wk reveal d3"><span class="wk-n">W4 · I</span><b>Improve</b><ul><li>2<sup>k</sup> factorial DOE</li><li>What-if in the twin</li><li>Controlled pilot</li></ul></div>
+      <div class="card wk reveal d4"><span class="wk-n">W5 · C</span><b>Control</b><ul><li>SPC · control plan</li><li>FMEA · poka-yoke</li><li>Written exam</li></ul></div>
+    </div>
+    <div class="mentor reveal">
+      <div class="mentor-bar"><i style="width:38%"></i><i class="m" style="width:62%"></i></div>
+      <div class="mentor-lbl"><span><b>Weeks 1–5</b> · In-person or hybrid modules</span><span><b>Weeks 6–12</b> · 1:1 mentoring · Final tollgate · Certificate</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ladder card reveal">
+      <table>
+        <thead><tr><th></th><th><i style="background:var(--amber)"></i>Yellow Belt</th><th><i style="background:var(--ok)"></i>Green Belt</th></tr></thead>
+        <tbody>
+          <tr><td>Who it’s for</td><td>Operators, technicians, supervisors</td><td>Engineers, area leaders, key supervisors</td></tr>
+          <tr><td>Duration</td><td>1 day · ~7 h</td><td>40 h over 5 weeks + 6–8 weeks of project work</td></tr>
+          <tr><td>Tools</td><td>Pareto, Ishikawa, 5 Whys, A3</td><td>MSA, Cpk, hypothesis tests, regression, DOE, SPC</td></tr>
+          <tr><td>Project</td><td>Guided case DP-220 in a 3D plant</td><td>A real project from your plant, mentored</td></tr>
+          <tr><td>Deliverable</td><td>A3 · certificate · 30/60/90 commitment</td><td>Closed project · validated savings · certificate</td></tr>
+        </tbody>
+      </table>
+      <div class="ladder-cta"><p>Want a program for your plant? Combine levels and I’ll tailor it to your data.</p><a href="#contacto" class="btn btn-red btn-sm" data-topic="Training / Yellow or Green Belt">Request a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE -->
+<section class="sec tight" id="ruta">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow"><b>09</b> Path to Master Black Belt</div>
+        <h2 class="reveal">Continuous <span class="serif">learning,</span><br>in public.</h2>
+      </div>
+      <p class="sub reveal d1">Mentoring Green and Yellow Belts, portfolio governance prioritized by financial impact, and advanced statistics: multivariable DOE, predictive models and simulation.</p>
+    </div>
+    <div class="route">
+      <div class="card rt reveal"><span class="num">01</span><h3>Quality fundamentals</h3><p>Six Sigma, Core Tools, SPC and MSA applied on the floor.</p><span class="tag ok">Consolidated</span></div>
+      <div class="card rt reveal d1"><span class="num">02</span><h3>Black Belt</h3><p>OPEX Six Sigma BB · Lean Six Sigma BB.</p><span class="tag ok">Certified</span></div>
+      <div class="card rt now reveal d2"><span class="num">03</span><h3>Master Black Belt</h3><p>Mentoring, portfolio and advanced statistics.</p><span class="tag rd"><span class="dot"></span>In progress</span></div>
+      <div class="card rt tw reveal d3"><span class="num">04</span><h3>Digital twins</h3><p>Process models connected to real data.</p><span class="tag cy"><span class="dot"></span>Active development</span></div>
+    </div>
+    <div class="track" id="track"><i></i></div>
+  </div>
+</section>
+
+<!-- MODES -->
+<section class="sec tight" id="modalidades">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow"><b>10</b> Engagements</div>
+        <h2 class="reveal">Four ways to<br><span class="serif">work together.</span></h2>
+      </div>
+      <p class="sub reveal d1">They all start the same way: a free diagnostic conversation to understand the problem and define the success metric.</p>
+    </div>
+    <div class="modes">
+      <div class="card mode hl reveal"><span class="tag rd rib">Most requested</span><div class="L">A</div><h3>Fixed-scope project</h3><div class="dur">4 – 12 weeks</div><ul><li>One problem, one deliverable</li><li>Success metric in the contract</li><li>Closed with a control plan</li></ul><a href="#contacto" class="btn btn-red">Quote a project</a></div>
+      <div class="card mode reveal d1"><span class="tag cy rib">New</span><div class="L">B</div><h3>Monthly retainer</h3><div class="dur">Monthly fee</div><ul><li>On-site days + remote support</li><li>CI portfolio management</li><li>Green Belt coaching</li></ul><a href="#contacto" class="btn btn-ghost">Ask about it</a></div>
+      <div class="card mode reveal d2"><div class="L" style="color:var(--cyan)">C</div><h3>Twin pilot</h3><div class="dur">~13 weeks</div><ul><li>One critical process modeled</li><li>MSA and data cleanup first</li><li>Scale-up decided with numbers</li></ul><a href="#contacto" class="btn btn-ghost">Start a pilot</a></div>
+      <div class="card mode reveal d3"><div class="L">D</div><h3>In-company training</h3><div class="dur">Per session or program</div><ul><li>5S, Kaizen, 8D, SPC</li><li>MSA, Cpk, tolerances</li><li>Yellow and Green Belt</li></ul><a href="#academia" class="btn btn-ghost">See the academy</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- DMAIC + STACK -->
+<section class="sec tight" id="stack">
+  <div class="wrap">
+    <div class="eyebrow"><b>11</b> Method &amp; tools</div>
+    <h2 class="reveal" style="margin-bottom:50px">DMAIC, <span class="serif">no shortcuts.</span></h2>
+    <div class="dmaic reveal">
+      <div class="dm"><div class="L">D</div><b>Define</b><p>Problem, scope and success metric agreed with the client.</p><div class="tw">→ model scope</div></div>
+      <div class="dm"><div class="L">M</div><b>Measure</b><p>MSA first. Without reliable measurement there is no analysis.</p><div class="tw">→ validated data as the base</div></div>
+      <div class="dm"><div class="L">A</div><b>Analyze</b><p>Root cause with statistics, not opinions.</p><div class="tw">→ critical-factor model</div></div>
+      <div class="dm"><div class="L">I</div><b>Improve</b><p>DOE and a controlled pilot on the floor.</p><div class="tw">→ virtual experiments</div></div>
+      <div class="dm"><div class="L">C</div><b>Control</b><p>SPC, control plan and handover to the process owner.</p><div class="tw">→ continuous recalibration</div></div>
+    </div>
+    <div class="stack">
+      <div class="card reveal"><h4>Statistics &amp; quality</h4><div class="chips"><span>DOE</span><span>SPC</span><span>MSA / GR&amp;R</span><span>ANOVA</span><span>Regression</span><span>Hypothesis tests</span><span>FMEA</span><span>PPAP / APQP</span><span>8D</span><span>Minitab</span></div></div>
+      <div class="card reveal d1"><h4>Twins &amp; simulation</h4><div class="chips"><span>Process twin</span><span>What-if</span><span>Predictive models</span><span>Multi-Y optimization</span><span>Calibration</span></div></div>
+      <div class="card reveal d2"><h4>Data &amp; automation</h4><div class="chips"><span>Python</span><span>Pandas</span><span>Looker Studio</span><span>Advanced Excel</span><span>Google Sheets</span><span>Dashboards</span></div></div>
+      <div class="card reveal d3"><h4>Design &amp; manufacturing</h4><div class="chips"><span>Stack-up</span><span>CETOL</span><span>GD&amp;T</span><span>Inventor</span><span>Fusion 360</span><span>5S / Kaizen</span><span>LPA</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERIES -->
+<section class="sec tight" id="serie">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow"><b>12</b> Black Belt Series</div>
+        <h2 class="reveal">Technical content,<br><span class="serif">no filler.</span></h2>
+      </div>
+      <a href="https://www.linkedin.com/in/genet-campos-11a57727b" target="_blank" rel="noopener" class="btn btn-ghost reveal d1">Follow the series on LinkedIn <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+    </div>
+    <div class="series">
+      <a class="vol v1 reveal" data-g="σ" href="https://www.linkedin.com/in/genet-campos-11a57727b" target="_blank" rel="noopener"><small>VOL. 01</small><b>SPC: read the process, don’t guess it</b></a>
+      <a class="vol v2 reveal d1" data-g="κ" href="https://www.linkedin.com/in/genet-campos-11a57727b" target="_blank" rel="noopener"><small>VOL. 02</small><b>MSA · Gauge R&amp;R</b></a>
+      <div class="vol v3 reveal d2" data-g="β"><small>COMING SOON</small><b>DOE</b></div>
+      <div class="vol v4 reveal d3" data-g="⇄"><small>COMING SOON</small><b>Digital twins</b></div>
+    </div>
+    <div class="quote reveal">
+      <blockquote>“The impediment to action advances action. What stands in the way becomes the way.”</blockquote>
+      <cite>Marcus Aurelius · Meditations</cite>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="sec light" id="perfil">
+  <div class="wrap prof">
+    <div class="id-card reveal">
+      <div class="avatar"><img src="../img/logo.svg" alt=""></div>
+      <h3>Genet A. Campos Martínez</h3>
+      <div class="role">Consultant · Lean Six Sigma Black Belt</div>
+      <div class="id-row"><span>Certifications</span><span>OPEX Six Sigma BB<br>Lean Six Sigma BB</span></div>
+      <div class="id-row"><span>In progress</span><span style="color:#ff6b78">Master Black Belt</span></div>
+      <div class="id-row"><span>Base</span><span>Saltillo / Ramos Arizpe, Coah.</span></div>
+      <div class="id-row"><span>Industries</span><span>Automotive · Home appliances</span></div>
+      <div class="id-row"><span>Languages</span><span>Native Spanish · Technical English</span></div>
+      <div class="id-row"><span>Format</span><span>On-site or remote</span></div>
+    </div>
+    <div class="bio">
+      <div class="eyebrow"><b style="color:var(--red-2)">13</b> About</div>
+      <h2 class="reveal" style="color:var(--ink)">Who is behind<br>the <span class="serif" style="color:var(--red-2)">numbers.</span></h2>
+      <p class="first reveal">I started on the production floor. I spent about five years in premium refrigeration quality at <strong>Whirlpool Ramos Arizpe</strong> (CUDA and ZEUS platforms), then moved to automotive interiors at <strong>DAIMAY</strong>, where I built the regional continuous improvement function from scratch.</p>
+      <p class="reveal">Today I’m preparing for <strong>Master Black Belt</strong> certification, developing process digital twins, and I designed the Yellow Belt workshop with a virtual 3D plant.</p>
+      <div class="tl reveal">
+        <div><b>Whirlpool · Ramos Arizpe</b><span>Quality · Premium SxS refrigeration</span></div>
+        <div><b>DAIMAY · Automotive interiors</b><span>Regional continuous improvement · multi-plant</span></div>
+        <div><b>Campos Twin Consulting</b><span>Six Sigma + process digital twins</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="eyebrow"><b>14</b> FAQ</div>
+    <h2 class="reveal" style="margin-bottom:50px">Before we <span class="serif">start.</span></h2>
+    <div class="faq">
+      <details class="reveal"><summary>Do I need sensors or an MES to have a digital twin?</summary><p>Not to get started. Level 01 (Mirror) starts with the data you already have: inspection sheets, machine logs or quality-system exports. Connecting to MES and sensors comes at Level 03, once the model has proven its value.</p></details>
+      <details class="reveal"><summary>What happens in the first diagnostic conversation?</summary><p>We review the problem, the metric that matters and the data available. You leave with a scope proposal and an impact estimate, with no commitment.</p></details>
+      <details class="reveal"><summary>How is my plant’s information protected?</summary><p>I work under a non-disclosure agreement. Any published material is anonymized and redacted, like the screenshots on this page.</p></details>
+      <details class="reveal"><summary>What is the difference between Yellow Belt and Green Belt?</summary><p>Yellow Belt is one day for the whole team to understand DMAIC by solving a guided case. Green Belt trains the people who will lead projects: 40 hours of applied statistics and a real project from your plant, mentored until it closes with validated savings.</p></details>
+      <details class="reveal"><summary>Do you work outside Coahuila?</summary><p>Yes. The data and modeling phases are remote; floor visits are planned for the diagnostic, the pilot and the close-out.</p></details>
+      <details class="reveal"><summary>How is project success measured?</summary><p>With a metric agreed in the contract — scrap, Cpk, PPM, OEE or cost — measured before and after, and sustained with a control plan.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="wrap ct-grid">
+    <div>
+      <div class="eyebrow"><b>15</b> Contact</div>
+      <h2 class="reveal">Is your process<br><span class="serif" style="color:var(--red)">out of control?</span></h2>
+      <p class="sub reveal d1">The first diagnostic conversation is free and with no commitment.</p>
+      <div class="channels">
+        <a class="ch reveal" href="https://wa.me/528443819866" target="_blank" rel="noopener"><span><small>WhatsApp · Phone</small><b>+52 844 381 9866</b></span><span>→</span></a>
+        <a class="ch reveal d1" href="mailto:genetcamps@gmail.com"><span><small>Email</small><b>genetcamps@gmail.com</b></span><span>→</span></a>
+        <a class="ch reveal d2" href="https://www.linkedin.com/in/genet-campos-11a57727b" target="_blank" rel="noopener"><span><small>LinkedIn</small><b>Genet Campos</b></span><span>↗</span></a>
+      </div>
+    </div>
+    <form class="form reveal d1" id="form">
+      <h3>Request a diagnostic</h3>
+      <p>Tell me about the problem and I’ll get in touch to schedule.</p>
+      <div class="row2"><div><label for="fN">Name</label><input id="fN" required></div><div><label for="fE">Company</label><input id="fE"></div></div>
+      <label for="fS">Main topic</label>
+      <select id="fS"><option>Scrap / variation reduction</option><option>Process digital twin</option><option>MSA / SPC / Core Tools</option><option>Training / Yellow or Green Belt</option><option>Monthly retainer</option><option>Other</option></select>
+      <label for="fM">Describe the problem</label>
+      <textarea id="fM" placeholder="Line, defect, current metric…"></textarea>
+      <button class="btn btn-red" type="submit">Send by email <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-big" aria-hidden="true">CAMPOS_TWIN</div>
+    <div class="ft">
+      <small>© 2026 Campos Twin Consulting · Continuous Improvement · Six Sigma · Digital Twins<br>Made in Coahuila, Mexico.</small>
+      <nav><a href="#servicios">Services</a><a href="#demo">Demo</a><a href="#casos">Cases</a><a href="#academia">Academy</a><a href="#contacto">Contact</a></nav>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/528443819866" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const vis={hero:true,demo:false};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* progress + nav */
+const nav=$('#nav'), prog=$('#progress');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';nav.classList.toggle('scrolled',scrollY>30)},{passive:true});
+const drawer=$('#drawer');$('#burger').onclick=()=>drawer.classList.add('open');$('#drawerX').onclick=()=>drawer.classList.remove('open');$$('#drawer a').forEach(a=>a.onclick=()=>drawer.classList.remove('open'));
+/* active link */
+const links=$$('.nav ul a');const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[id]').forEach(s=>so.observe(s));
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.12});
+$$('.reveal,#track').forEach(el=>io.observe(el));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.count,d=+(el.dataset.dec||0);let s=null;const step=ts=>{s=s||ts;const p=Math.min((ts-s)/1400,1),v=t*(1-Math.pow(1-p,3));el.textContent=v.toFixed(d);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);co.unobserve(el)}),{threshold:.6});
+$$('[data-count]').forEach(el=>co.observe(el));
+
+/* marquee duplicate */
+const mq=$('#mq');mq.innerHTML+=mq.innerHTML;
+
+/* spotlight on bento */
+$$('.svc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+/* range fill */
+const fill=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
+$$('input[type=range]').forEach(r=>{fill(r);r.addEventListener('input',()=>fill(r))});
+
+/* canvas helper */
+function setup(c){const dpr=Math.min(devicePixelRatio||1,2);const w=c.clientWidth,h=c.clientHeight||+c.getAttribute('height');c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return{x,w,h}}
+const randn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+
+/* HERO mini chart */
+const hc=$('#heroChart');let hdata=Array.from({length:40},()=>randn()*.6);
+function drawHero(){const {x,w,h}=setup(hc);x.clearRect(0,0,w,h);const y=v=>h/2-v*(h/7);
+  x.fillStyle='rgba(53,224,240,.06)';x.fillRect(0,y(3),w,y(-3)-y(3));
+  x.setLineDash([4,4]);x.strokeStyle='rgba(255,45,64,.6)';x.lineWidth=1;[3,-3].forEach(k=>{x.beginPath();x.moveTo(0,y(k));x.lineTo(w,y(k));x.stroke()});
+  x.strokeStyle='rgba(255,255,255,.2)';x.beginPath();x.moveTo(0,y(0));x.lineTo(w,y(0));x.stroke();x.setLineDash([]);
+  const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(53,224,240,.2)');g.addColorStop(1,'#35e0f0');
+  x.strokeStyle=g;x.lineWidth=2;x.beginPath();hdata.forEach((v,i)=>{const px=i/(hdata.length-1)*w;i?x.lineTo(px,y(v)):x.moveTo(px,y(v))});x.stroke();
+  const lx=w,ly=y(hdata[hdata.length-1]);x.fillStyle='#35e0f0';x.beginPath();x.arc(lx-3,ly,3.5,0,7);x.fill();}
+drawHero();
+if(!reduce)setInterval(()=>{if(!vis.hero||document.hidden)return;hdata.push(randn()*.6);hdata.shift();drawHero();
+  $('#hk1').textContent=(1.38+Math.random()*.08).toFixed(2);$('#hk2').textContent=(1.7+Math.random()*.25).toFixed(1)+'%';$('#hk3').textContent=(83+Math.round(Math.random()*2))+'%'},900);
+
+/* ===== DEMO MODEL ===== */
+const NOM=25,TOL=.15,LSL=NOM-TOL,USL=NOM+TOL,CAV=4;
+const presets={base:[210,90,32],opt:[218,96,30],agr:[226,104,24]};
+const sT=$('#sT'),sP=$('#sP'),sC=$('#sC');
+function model(T,P,C){
+  const mu=NOM+0.0042*(T-218)+0.0031*(P-96)-0.006*Math.max(0,28-C)+0.002*Math.max(0,C-34);
+  const sd=0.021+0.0011*Math.abs(T-218)+0.0008*Math.abs(P-96)+0.0055*Math.max(0,27-C)+0.0015*Math.max(0,C-33);
+  const z=v=>0.5*(1+erf(v/Math.SQRT2));
+  const scrap=(1-z((USL-mu)/sd))+z((LSL-mu)/sd);
+  const cpk=Math.min(USL-mu,mu-LSL)/(3*sd);
+  const out=3600/C*CAV*(1-scrap);
+  return{mu,sd,scrap,cpk,out};
+}
+function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return s*y}
+const BASE=model(...presets.base);
+const SIG0=BASE.sd; /* control limits from baseline capability study */
+let xb=[];let cur=BASE;
+const fmt=n=>n.toLocaleString('en-US');
+function delta(el,v,b,better,unit,dec){const d=v-b;const good=better==='up'?d>=0:d<=0;el.className=Math.abs(d)<1e-9?'':(good?'good':'bad');el.textContent=(d>0?'▲ +':d<0?'▼ ':'= ')+(dec!==undefined?Math.abs(d).toFixed(dec):fmt(Math.round(Math.abs(d))))+unit+' vs base'}
+function hint(){const ok=cur.cpk>=1.33;$('#hint').classList.toggle('ok',ok);$('#hintT').textContent=ok?'Capable process (Cpk ≥ 1.33): this is what a twin-validated operating window looks like.':'Process not capable (Cpk < 1.33): the mean is shifted or variation is too high.';$('#hintB').textContent=ok?'Try the aggressive scenario →':'Try the optimized scenario →';$('#hintB').dataset.p=ok?'agr':'opt'}
+function update(){
+  const T=+sT.value,P=+sP.value,C=+sC.value;
+  $('#vT').textContent=T+' °C';$('#vP').textContent=P+' bar';$('#vC').textContent=C+' s';
+  cur=model(T,P,C);
+  $('#kS').textContent=(cur.scrap*100).toFixed(2)+'%';$('#kC').textContent=cur.cpk.toFixed(2);$('#kO').textContent=fmt(Math.round(cur.out));$('#kM').textContent=cur.mu.toFixed(3);
+  $('#kC').style.color=cur.cpk>=1.33?'var(--ok)':cur.cpk>=1?'var(--amber)':'var(--red)';
+  delta($('#dS'),cur.scrap*100,BASE.scrap*100,'down',' pts',2);delta($('#dC'),cur.cpk,BASE.cpk,'up','',2);delta($('#dO'),cur.out,BASE.out,'up','');
+  $('#ppm').textContent=fmt(Math.round(cur.scrap*1e6))+' ppm';
+  const rows=[['Scrap %',BASE.scrap*100,cur.scrap*100,v=>v.toFixed(2)+'%'],['Cpk',BASE.cpk,cur.cpk,v=>v.toFixed(2)],['Parts/h',BASE.out,cur.out,v=>fmt(Math.round(v))],['σ (µm)',BASE.sd*1000,cur.sd*1000,v=>v.toFixed(0)]];
+  $('#cmp').innerHTML=rows.map(([n,b,c,f])=>{const m=Math.max(b,c)*1.1||1;return`<div class="cmp-row"><span>${n}</span><span class="bars"><i style="width:${b/m*100}%"></i><i class="s" style="width:${c/m*100}%"></i></span><span>${f(c)}</span></div>`}).join('');
+  drawHist();hint();
+}
+function drawHist(){const c=$('#hist');const {x,w,h}=setup(c);x.clearRect(0,0,w,h);
+  const lo=NOM-.3,hi=NOM+.3,px=v=>(v-lo)/(hi-lo)*w,pad=22;
+  x.fillStyle='rgba(255,45,64,.07)';x.fillRect(0,0,px(LSL),h-pad);x.fillRect(px(USL),0,w-px(USL),h-pad);
+  const N=120;let pts=[],mx=0;for(let i=0;i<=N;i++){const v=lo+(hi-lo)*i/N;const d=Math.exp(-.5*((v-cur.mu)/cur.sd)**2);pts.push([px(v),d]);mx=Math.max(mx,d)}
+  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(53,224,240,.5)');g.addColorStop(1,'rgba(53,224,240,0)');
+  x.beginPath();x.moveTo(0,h-pad);pts.forEach(([a,d])=>x.lineTo(a,h-pad-d/mx*(h-pad-16)));x.lineTo(w,h-pad);x.fillStyle=g;x.fill();
+  x.beginPath();pts.forEach(([a,d],i)=>{const yy=h-pad-d/mx*(h-pad-16);i?x.lineTo(a,yy):x.moveTo(a,yy)});x.strokeStyle='#35e0f0';x.lineWidth=2;x.stroke();
+  x.font='10px JetBrains Mono';x.textAlign='center';
+  [[LSL,'LSL','#ff2d40'],[NOM,'NOM','rgba(255,255,255,.5)'],[USL,'USL','#ff2d40']].forEach(([v,l,col])=>{x.strokeStyle=col;x.setLineDash([3,3]);x.beginPath();x.moveTo(px(v),4);x.lineTo(px(v),h-pad);x.stroke();x.setLineDash([]);x.fillStyle=col;x.fillText(l,px(v),h-6)});
+}
+function drawX(){const c=$('#xbar');const {x,w,h}=setup(c);x.clearRect(0,0,w,h);
+  const se=SIG0/Math.sqrt(5),UCL=NOM+3*se,LCL=NOM-3*se,span=Math.max(6*se, ...xb.map(v=>Math.abs(v-NOM)*1.15))||6*se;
+  const padL=56,padR=12,padT=12,padB=12,y=v=>padT+(1-(v-(NOM-span))/(2*span))*(h-padT-padB);
+  x.fillStyle='rgba(62,230,160,.05)';x.fillRect(padL,y(UCL),w-padL-padR,y(LCL)-y(UCL));
+  x.font='10px JetBrains Mono';x.textAlign='right';
+  [[UCL,'UCL','#ff2d40'],[NOM,'X̿','rgba(255,255,255,.45)'],[LCL,'LCL','#ff2d40']].forEach(([v,l,col])=>{x.strokeStyle=col;x.setLineDash([4,4]);x.lineWidth=1;x.beginPath();x.moveTo(padL,y(v));x.lineTo(w-padR,y(v));x.stroke();x.setLineDash([]);x.fillStyle=col;x.fillText(l+' '+v.toFixed(3),padL-6,y(v)+3)});
+  const n=40,step=(w-padL-padR)/(n-1);let bad=false;
+  x.strokeStyle='rgba(53,224,240,.85)';x.lineWidth=1.6;x.beginPath();xb.forEach((v,i)=>{const px=padL+i*step;i?x.lineTo(px,y(v)):x.moveTo(px,y(v))});x.stroke();
+  xb.forEach((v,i)=>{const o=v>UCL||v<LCL;if(o&&i>xb.length-8)bad=true;x.fillStyle=o?'#ff2d40':'#35e0f0';x.beginPath();x.arc(padL+i*step,y(v),o?4:2.6,0,7);x.fill();if(o){x.strokeStyle='rgba(255,45,64,.35)';x.beginPath();x.arc(padL+i*step,y(v),8,0,7);x.stroke()}});
+  $('#alarm').classList.toggle('on',bad);$('#inctl').style.display=bad?'none':'';
+}
+function tick(){let s=0;for(let k=0;k<5;k++)s+=cur.mu+randn()*cur.sd;xb.push(s/5);if(xb.length>40)xb.shift();drawX()}
+[sT,sP,sC].forEach(r=>r.addEventListener('input',()=>{$$('#presets button').forEach(b=>b.classList.remove('on'));update()}));
+$$('#presets button').forEach(b=>b.onclick=()=>{$$('#presets button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const [T,P,C]=presets[b.dataset.p];sT.value=T;sP.value=P;sC.value=C;[sT,sP,sC].forEach(fill);update()});
+update();for(let i=0;i<40;i++){let s=0;for(let k=0;k<5;k++)s+=cur.mu+randn()*cur.sd;xb.push(s/5)}drawX();
+$('#hintB').onclick=e=>$('[data-p='+e.target.dataset.p+']').click();
+const vo=new IntersectionObserver(es=>es.forEach(e=>vis[e.target.dataset.v]=e.isIntersecting));
+$('.hero').dataset.v='hero';$('#demo').dataset.v='demo';vo.observe($('.hero'));vo.observe($('#demo'));
+setInterval(()=>{if(vis.demo&&!document.hidden)tick()},reduce?2000:650);
+addEventListener('resize',()=>{drawX();drawHist();drawHero()});
+
+/* network tabs */
+const netInfo=[['north-region / plant-01','Full plant in 3D','Walk the floor, locate constraints and share a single version of the truth with production, quality and logistics.'],['plant-01 / assembly-line','Assembly line detail','Stations, buffers and material flow at each operation to balance the line and find bottlenecks.'],['plant-01 / vsm / upper-route','Interactive VSM','Value stream map with quality, kanban, transport and timeline layers. Each box is a process with its live indicators.']];
+$$('#netTabs button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('#netTabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#netView img').forEach((im,j)=>im.classList.toggle('on',j===i));$('#netTag').innerHTML='<span class="dot"></span>'+netInfo[i][0];$('#netT').textContent=netInfo[i][1];$('#netP').textContent=netInfo[i][2]});
+
+/* ROI */
+const rC=$('#rCost'),rR=$('#rRed'),rI=$('#rInv');const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+function roi(){const c=Math.max(0,+rC.value||0),r=+rR.value/100,inv=+rI.value,s=c*r;$('#rRedV').textContent=rR.value+'%';$('#rInvV').textContent=usd(inv);
+  $('#rOut').innerHTML=usd(s)+' <small>USD</small>';$('#rMon').textContent=usd(s/12);$('#rPay').textContent=s>0?(inv/(s/12)).toFixed(1)+' months':'—';$('#rRoi').textContent=inv>0?(s/inv).toFixed(1)+'×':'—'}
+[rC,rR,rI].forEach(e=>e.addEventListener('input',roi));roi();
+
+/* academy tabs */
+const tabs=[$('#tab-yb'),$('#tab-gb')],panes=[$('#pane-yb'),$('#pane-gb')];
+tabs.forEach((t,i)=>{t.onclick=()=>{tabs.forEach((x,j)=>{x.classList.toggle('on',i===j);x.setAttribute('aria-selected',i===j)});panes.forEach((p,j)=>p.classList.toggle('on',i===j));panes[i].querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))};
+  t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+1)%2];n.focus();n.click()}}});
+if(location.hash==='#green-belt'){tabs[1].click()}
+/* CTA topic prefill */
+$$('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const s=$('#fS');[...s.options].forEach(o=>{if(o.text===a.dataset.topic)s.value=o.text})}));
+/* cases */
+$$('.case').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+$$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;$$('.case').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.t!==f))});
+
+/* form -> mailto */
+$('#form').onsubmit=e=>{e.preventDefault();const n=$('#fN').value,co=$('#fE').value,s=$('#fS').value,m=$('#fM').value;
+  location.href='mailto:genetcamps@gmail.com?subject='+encodeURIComponent('Diagnostic · '+s+(co?' · '+co:''))+'&body='+encodeURIComponent('Name: '+n+'\nCompany: '+co+'\nTopic: '+s+'\n\n'+m)};
+})();
+</script>
+</body>
+</html>
