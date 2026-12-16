@@ -340,6 +340,9 @@ PAIRS = [
 ('<small>© 2026 Campos Twin Consulting · Mejora Continua · Six Sigma · Gemelos Digitales<br>Hecho en Coahuila, México.</small>', '<small>© 2026 Campos Twin Consulting · Continuous Improvement · Six Sigma · Digital Twins<br>Made in Coahuila, Mexico.</small>'),
 ('<nav><a href="#servicios">Servicios</a><a href="#demo">Demo</a><a href="#casos">Casos</a><a href="#academia">Academia</a><a href="#contacto">Contacto</a></nav>', '<nav><a href="#servicios">Services</a><a href="#demo">Demo</a><a href="#casos">Cases</a><a href="#academia">Academy</a><a href="#contacto">Contact</a></nav>'),
 # ---------- JS strings ----------
+("<p>› CARGANDO MODELO DE PROCESO <b>OK</b></p>", "<p>› LOADING PROCESS MODEL <b>OK</b></p>"),
+("<p>› VALIDANDO MSA · κ 0.935 <b>OK</b></p>", "<p>› VALIDATING MSA · κ 0.935 <b>OK</b></p>"),
+("<p>› SINCRONIZANDO PLANTA ⇄ GEMELO <b>OK</b></p>", "<p>› SYNCING PLANT ⇄ TWIN <b>OK</b></p>"),
 ("toLocaleString('es-MX')", "toLocaleString('en-US')"),
 ("'Proceso capaz (Cpk ≥ 1.33): así se ve una ventana de operación validada en el gemelo.'", "'Capable process (Cpk ≥ 1.33): this is what a twin-validated operating window looks like.'"),
 ("'Proceso no capaz (Cpk < 1.33): la media está corrida o la variación es alta.'", "'Process not capable (Cpk < 1.33): the mean is shifted or variation is too high.'"),
